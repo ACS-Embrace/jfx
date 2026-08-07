@@ -44,6 +44,28 @@ attribution under the GPL.
 `build-sdk.sh` takes any **git ref**, not a branch name, so building at an individual commit on
 `embrace/release` gives you that patch in isolation. That is how each patch was measured separately.
 
+## The patches
+
+Deliberately **not** one branch each. A per-patch branch would be a label pointing into
+`embrace/release`'s own history, which is what a tag is for rather than a branch, and either kind of
+label goes stale silently if the branch is ever rebased onto a newer base. The commits carry the
+information instead:
+
+| Patch | Build it alone with | Worth |
+|---|---|---|
+| Backport JDK-8322964, CSS selector matching | `build-sdk.sh 089b491b21` | -28% freeze time, **but only once the `RefList` fix is present**. Alone it measures -11%, inside the noise floor. |
+| Quadratic scan in `StyleManager.RefList.add` (ours) | `build-sdk.sh embrace/release` | -56% freeze time. Worst single operation 13,343 ms to 2,102 ms. |
+| Both | `build-sdk.sh embrace/release` | -71% freeze time |
+
+The ordering is not incidental. Both patches sit inside `createStyleHelper`, which is **91% of freeze
+time** on an unpatched build. Our fix removes an O(nodes x parents) scan that accounts for roughly 93%
+of matching time on the worst operation; only once that is gone does the upstream commit's own target
+become the majority of what remains. So the upstream backport on its own is not measurably worth
+anything, and would have been abandoned if measured that way. See `embrace/measurements/`.
+
+`git log --oneline 21+12..embrace/release` lists the current commits, since the SHAs above will move
+if the branch is ever rebased.
+
 ## Prerequisites
 
 Two things this repo cannot contain, both of which you must already have:
