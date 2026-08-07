@@ -1,0 +1,83 @@
+# Embrace JavaFX patches
+
+This is a fork of [openjdk/jfx](https://github.com/openjdk/jfx). It carries a small number of patches
+to JavaFX, applied to the version Embrace's mobile app actually runs, together with the tooling that
+turns a patch into a usable SDK and the measurements that justify each one.
+
+**Nothing here is built from scratch.** Gluon publishes a prebuilt *static SDK* of JavaFX for
+native-image. We recompile the handful of files a patch changes and swap the resulting `.class` entries
+into that SDK's jars. That is the whole mechanism.
+
+## Why a fork rather than a folder of patch files
+
+An earlier attempt kept the patch as a hand-maintained list of changed files. It was built from 13 of
+the 22 files that had actually changed, with some files at the base revision and others pulled from a
+later one. Files in the same subsystem then disagreed about each other's contracts and **failed
+silently** - no exception, no error in the log, just a black screen. It cost two days.
+
+A git ref is a consistent tree by construction, so that state cannot be produced by accident.
+`build-sdk.sh` derives its file list from `git diff`, never from a list anyone maintains. That is the
+single most important design decision in this repo.
+
+It also means the upstream commits stay upstream commits, which is the cleanest position for
+attribution under the GPL.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `embrace/tools/build-sdk.sh` | produce a patched SDK from any git ref |
+| `embrace/tools/verify-sdk.sh` | the gates a patched SDK must pass |
+| `embrace/tools/measure/` | parse and compare on-device captures |
+| `embrace/tools/instruments/` | the generators that produced the profiler branch |
+| `embrace/measurements/` | the numbers behind each release, with environment and exact steps |
+| `embrace/docs/` | the chain to a built app, measuring, licensing |
+
+## Branches
+
+| Branch | What | Ships? |
+|---|---|---|
+| `embrace/base` | upstream `21+12` plus this tooling, no functional change | reference only |
+| `embrace/profiler` | the on-device profiler instruments | **never** - measurement only |
+| `embrace/release` | the patches, one commit each | **yes** |
+
+`build-sdk.sh` takes any **git ref**, not a branch name, so building at an individual commit on
+`embrace/release` gives you that patch in isolation. That is how each patch was measured separately.
+
+## Prerequisites
+
+Two things this repo cannot contain, both of which you must already have:
+
+1. **A Java 17 or newer compiler.** The build always passes `--release 17`, so a newer JDK is fine.
+   If Gluon's GraalVM is present at the usual path it is used by default, since that is the compiler the
+   patches were originally proven with. Override with `JAVAC=/path/to/javac`.
+2. **A Gluon JavaFX static SDK** to patch. By default
+   `~/.gluon/substrate/javafxStaticSdk/21-ea+11.3/android-aarch64/sdk`, which Substrate downloads on its
+   first build. Override with `JAVAFX_STATIC_SDK=/path/to/sdk`, which is also how you build for iOS:
+   same ref, different SDK.
+
+## Usage
+
+```sh
+embrace/tools/build-sdk.sh embrace/release
+export JAVAFX_STATIC_SDK_PATH=~/jfx-sdk-<sha>
+# then build the app as usual; Substrate picks the SDK up from that variable
+```
+
+`--release 17` is not incidental. Class file compatibility runs one way: a Java-17 native-image cannot
+read class file 66, but a newer one reads class file 61 perfectly well. Targeting 17 therefore produces
+**one** SDK that works on both the current Gluon GraalVM 22.1.0.1 line and the newer GraalVM 23 line.
+Compiling on a newer JDK without `--release` would silently produce an SDK that only works on the newer
+one.
+
+## A warning about verification
+
+`verify-sdk.sh` checks structure: jars intact, marker present, no dangling references to removed
+classes, class file version. **It cannot tell you whether the app renders.** Broken style matching runs
+*fast* and leaves a completely healthy log, which is how four separate builds were recorded as working
+when all four were broken. Every release needs a screenshot on a real device.
+
+## Licence
+
+JavaFX is GPLv2 with the Classpath Exception, and so are the patches here. See
+`embrace/docs/licensing.md`. Do not alter or remove the licence headers in any upstream file.

@@ -1,0 +1,93 @@
+#!/bin/bash
+#
+# verify-sdk.sh - the gates a patched SDK must pass before it is allowed anywhere near a device.
+#
+#   usage: verify-sdk.sh <sdk-path> [expected-marker] [deleted-sources-file]
+#
+# These gates exist because of specific past failures, noted per gate. None of them can catch a
+# rendering fault: dead style matching runs FAST and leaves a completely healthy log. A screenshot on
+# a real device is still required and no amount of green here replaces it.
+#
+set -uo pipefail
+
+SDK=${1:?usage: verify-sdk.sh <sdk-path> [expected-marker] [deleted-sources-file]}
+WANT_MARKER=${2:-}
+DELETED=${3:-}
+FAIL=0
+
+fail() { echo "   FAIL: $*"; FAIL=1; }
+ok()   { echo "   ok  : $*"; }
+
+echo "=== verify-sdk: $SDK ==="
+
+# ---- gate 1: the jars are intact -------------------------------------------------------------
+# A jar can be left corrupt by an interrupted zip -d, and native-image's failure then looks like
+# something else entirely.
+for j in "$SDK"/lib/javafx.*.jar; do
+  if unzip -t "$j" >/dev/null 2>&1; then ok "$(basename "$j") intact"
+  else fail "$(basename "$j") is CORRUPT"; fi
+done
+
+# ---- gate 2: the marker is present and correct ----------------------------------------------
+# Without this a device can be running a different build than the one under test, which is exactly
+# how a whole day's arms got mislabelled once.
+MARKER=$(unzip -p "$SDK/lib/javafx.graphics.jar" 'com/sun/javafx/css/EmbraceCssPatch.class' 2>/dev/null \
+         | strings | grep -m1 -E '^[0-9]+[.+]|^21\+|^embrace|[0-9a-f]{7,}' || true)
+if [ -z "$MARKER" ]; then
+  fail "no marker class in javafx.graphics.jar"
+elif [ -n "$WANT_MARKER" ] && ! unzip -p "$SDK/lib/javafx.graphics.jar" 'com/sun/javafx/css/EmbraceCssPatch.class' 2>/dev/null | strings | grep -qF "$WANT_MARKER"; then
+  fail "marker present but does not contain '$WANT_MARKER'"
+else
+  ok "marker present${WANT_MARKER:+ and contains '$WANT_MARKER'}"
+fi
+
+# ---- gate 3: no dangling references to classes we removed -----------------------------------
+# THE gate that would have caught the two-day failure. b08d7bbf83 deletes StyleClassSet; if any class
+# anywhere in the SDK still references a deleted type, the build fails at runtime with no useful
+# error - or worse, silently, because the reference sits on a path that only some screens reach.
+if [ -n "$DELETED" ] && [ -s "$DELETED" ]; then
+  while read -r f; do
+    m=$(echo "$f" | cut -d/ -f2)
+    internal=$(echo "$f" | sed "s#^modules/$m/src/main/java/##; s#\.java\$##")
+    HITS=0
+    for j in "$SDK"/lib/javafx.*.jar; do
+      n=$(unzip -p "$j" '*.class' 2>/dev/null | strings | grep -c "$internal" || true)
+      if [ "${n:-0}" != "0" ]; then fail "$(basename "$j") still references removed $internal ($n hits)"; HITS=1; fi
+    done
+    [ "$HITS" = "0" ] && ok "no references remain to removed $internal"
+  done < "$DELETED"
+else
+  ok "no upstream deletions at this ref, nothing to check"
+fi
+
+# ---- gate 4: the SDK still looks like an SDK -------------------------------------------------
+# Substrate requires these two before it will accept a custom location
+# (InternalProjectConfiguration.java:94-107). Catching it here beats a confusing maven failure.
+for req in javafx.base.jar javafx.graphics.jar; do
+  if [ -f "$SDK/lib/$req" ]; then ok "$req present"
+  else fail "$req MISSING - substrate will reject this SDK"; fi
+done
+
+# ---- gate 5: class file version is 17-compatible ---------------------------------------------
+# One artifact must serve both substrate lines. Class file compatibility runs one way: a Java-17
+# native-image cannot read class file 66, but the GraalVM 23 line reads 61 fine. So anything above 61
+# in the classes WE produced would silently break the currently shipping line.
+MAXCF=$(unzip -p "$SDK/lib/javafx.graphics.jar" 'com/sun/javafx/css/EmbraceCssPatch.class' 2>/dev/null \
+        | od -An -tu1 -j6 -N2 | awk '{print $1*256+$2}')
+if [ -z "$MAXCF" ]; then
+  fail "could not read the marker's class file version"
+elif [ "$MAXCF" -le 61 ]; then
+  ok "marker class file version $MAXCF (<= 61, so both substrate lines can read it)"
+else
+  fail "marker class file version $MAXCF > 61 - this SDK would break the Java 17 line"
+fi
+
+echo
+if [ "$FAIL" = "0" ]; then
+  echo "   ALL GATES PASSED."
+  echo "   NOT verified here: that it RENDERS. Dead style matching runs fast and logs cleanly."
+  echo "   A device screenshot is still required."
+else
+  echo "   *** VERIFICATION FAILED ***"
+fi
+exit $FAIL
