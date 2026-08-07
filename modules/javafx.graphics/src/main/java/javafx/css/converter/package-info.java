@@ -1,6 +1,3 @@
-<!doctype html>
-
-<!--
 /*
  * Copyright (c) 2017, Oracle and/or its affiliates. All rights reserved.
  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
@@ -25,15 +22,9 @@
  * or visit www.oracle.com if you need additional information or have any
  * questions.
  */
--->
 
-<html>
-<head>
-  <meta content="text/html; charset=ISO-8859-1" http-equiv="content-type">
-  <title>javafx.css.converter</title>
-</head>
-<body>
-<p>Provides various {@link javafx.css.StyleConverter StyleConverter} classes
-that convert CSS parsed values.</p>
-</body>
-</html>
+/**
+ * <p>Provides various {@link javafx.css.StyleConverter StyleConverter} classes
+ * that convert CSS parsed values.</p>
+ */
+package javafx.css.converter;
