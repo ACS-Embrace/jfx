@@ -119,21 +119,26 @@ done
 if [ -n "$MODULES_TOUCHED" ]; then
   echo
   echo "=== 2. compile (--release 17), modules:$MODULES_TOUCHED ==="
-  # Pass 1: seed every touched module so later modules can see earlier ones' new signatures.
+  # Pass 1 is a SEED, not a gate. Errors here are expected and tolerated, because a patch can create a
+  # dependency that runs against the normal module direction: the profiler makes Scene (graphics)
+  # reference VirtualFlow's counters (controls), which is backwards, so whichever module compiles first
+  # cannot see the other's new symbols yet. Pass 1 gets whatever it can into the seed; pass 2 is where
+  # zero errors is enforced.
   for m in $MODULES_TOUCHED; do
     SRCROOT="$REPO/modules/$m/src/main/java"
-    mkdir -p "$WORK/out/$m"
+    mkdir -p "$WORK/out/$m" "$WORK/seed"
     sed "s#^modules/$m/src/main/java/##" "$WORK/f-$m.txt" > "$WORK/rel-$m.txt"
     ( cd "$SRCROOT" && "$JAVAC" --release 17 -g -nowarn \
         -cp "$WORK/seed:$CP" -d "$WORK/out/$m" @"$WORK/rel-$m.txt" ) 2> "$WORK/e1-$m.txt" || true
     E=$(grep -c 'error:' "$WORK/e1-$m.txt" || true)
-    echo "   $m: $(wc -l < "$WORK/f-$m.txt") files, pass-1 errors: $E"
-    if [ "$E" != "0" ]; then grep 'error:' "$WORK/e1-$m.txt" | head -20; exit 1; fi
-    mkdir -p "$WORK/seed"; cp -a "$WORK/out/$m/." "$WORK/seed/"
+    P=$(cd "$WORK/out/$m" && find . -name '*.class' | wc -l)
+    echo "   $m: $(wc -l < "$WORK/f-$m.txt") files, seeded $P classes (pass-1 errors: $E, tolerated)"
+    cp -a "$WORK/out/$m/." "$WORK/seed/" 2>/dev/null || true
   done
-  # Pass 2: recompile each touched module against the FULL patched set. This is the
-  # binary-compatibility gate - it is where a change that breaks another module surfaces.
-  echo "   --- pass 2: recompile each module against the full patched set (compat gate) ---"
+  # Pass 2: recompile each touched module against the FULL patched set. This is the gate - both the
+  # binary-compatibility check and the place a reverse-direction dependency finally resolves. Zero
+  # errors is mandatory here.
+  echo "   --- pass 2: recompile each module against the full patched set (THE GATE) ---"
   for m in $MODULES_TOUCHED; do
     SRCROOT="$REPO/modules/$m/src/main/java"
     rm -rf "$WORK/out/$m"; mkdir -p "$WORK/out/$m"
@@ -142,6 +147,7 @@ if [ -n "$MODULES_TOUCHED" ]; then
     E=$(grep -c 'error:' "$WORK/e2-$m.txt" || true)
     echo "   $m: errors: $E"
     if [ "$E" != "0" ]; then grep 'error:' "$WORK/e2-$m.txt" | head -20; exit 1; fi
+    cp -a "$WORK/out/$m/." "$WORK/seed/" 2>/dev/null || true
   done
 fi
 
