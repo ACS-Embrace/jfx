@@ -62,11 +62,41 @@ git -C "$REPO" diff --name-only --diff-filter=D    "$BASE".."$REF" -- "$PATHSPEC
 NC=$(wc -l < "$WORK/compile.txt"); ND=$(wc -l < "$WORK/delete.txt")
 echo
 echo "=== 1. file sets derived from git ==="
-echo "   to compile: $NC"
+echo "   changed: $NC"
 echo "   deleted upstream: $ND"
 [ "$ND" = "0" ] || sed 's/^/      - /' "$WORK/delete.txt"
 if [ "$NC" = "0" ] && [ "$ND" = "0" ]; then
   echo "   (no functional change at this ref; the SDK will differ only by the marker class)"
+fi
+
+# --- expand to whole package trees -------------------------------------------------------------
+# Recompiling ONLY the changed files is not safe. Unchanged classes keep the jar's original .class
+# files, whose constant pools hold descriptors for the OLD signatures. This range changes Match's
+# public API and removes StyleClassSet, so an unchanged class calling either would carry a stale
+# reference and fail at runtime - or silently, on a path only some screens reach.
+#
+# So expand to every .java file in the package tree of each changed file. That is a superset of the
+# 78-file set proven on device, and it is derived from git rather than maintained by anyone.
+if [ "$NC" != "0" ] && [ "${EMBRACE_MINIMAL:-0}" != "1" ]; then
+  : > "$WORK/dirs.txt"
+  while read -r f; do dirname "$f"; done < "$WORK/compile.txt" | sort -u > "$WORK/dirs.txt"
+  # drop directories that are inside another listed directory, so trees are not walked twice
+  : > "$WORK/roots.txt"
+  while read -r d; do
+    keep=1
+    while read -r o; do
+      [ "$d" = "$o" ] && continue
+      case "$d/" in "$o"/*) keep=0; break ;; esac
+    done < "$WORK/dirs.txt"
+    [ "$keep" = "1" ] && echo "$d" >> "$WORK/roots.txt"
+  done < "$WORK/dirs.txt"
+  git -C "$REPO" ls-tree -r --name-only "$REF" -- $(cat "$WORK/roots.txt") \
+    | grep '\.java$' | sort > "$WORK/expanded.txt"
+  NE=$(wc -l < "$WORK/expanded.txt")
+  echo "   expanded to whole package trees: $NC -> $NE files"
+  sed 's/^/      tree: /' "$WORK/roots.txt"
+  mv "$WORK/expanded.txt" "$WORK/compile.txt"
+  NC=$NE
 fi
 
 # ---------------------------------------------------------------- 2. compile, module by module
