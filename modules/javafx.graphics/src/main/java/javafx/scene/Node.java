@@ -9539,7 +9539,10 @@ public abstract class Node implements EventTarget, Styleable {
         // CSS state is "REAPPLY"
         cssFlag = CssFlags.REAPPLY;
 
+        embC_match++;
+        final long embM0 = System.nanoTime();
         styleHelper = CssStyleHelper.createStyleHelper(this);
+        embC_matchNs += System.nanoTime() - embM0;
 
         // REAPPLY to my children, too.
         if (this instanceof Parent) {
@@ -9714,14 +9717,29 @@ public abstract class Node implements EventTarget, Styleable {
      *
      * Note: This method MUST only be called via its accessor method.
      */
+    // ===== EMBRACE CSS-PASS SPLIT ================================================
+    // Closes the last unmeasured link: what share of the CSS pass is selector matching
+    // (reapplyCss -> createStyleHelper) versus style APPLICATION (transitionToState)?
+    // Every CSS conclusion so far chained through createStyleHelper without ever measuring
+    // its share of doCSSPass. reapplyCss time is INCLUSIVE (it can recurse into children).
+    public static long embC_nodes, embC_clean, embC_reapply, embC_reapplyNs,
+                       embC_apply, embC_applyNs;
+    // EXCLUSIVE selector-matching cost: createStyleHelper does not recurse into children,
+    // unlike reapplyCss, so these can be summed and averaged.
+    public static long embC_match, embC_matchNs;
+
     private void doProcessCSS() {
 
+        embC_nodes++;
         // Nothing to do...
-        if (cssFlag == CssFlags.CLEAN) return;
+        if (cssFlag == CssFlags.CLEAN) { embC_clean++; return; }
 
         // if REAPPLY was deferred, process it now...
         if (cssFlag == CssFlags.REAPPLY) {
+            embC_reapply++;
+            final long embR0 = System.nanoTime();
             reapplyCss();
+            embC_reapplyNs += System.nanoTime() - embR0;
         }
 
         // Clear the flag first in case the flag is set to something
@@ -9730,7 +9748,10 @@ public abstract class Node implements EventTarget, Styleable {
 
         // Transition to the new state and apply styles
         if (styleHelper != null && getScene() != null) {
+            embC_apply++;
+            final long embA0 = System.nanoTime();
             styleHelper.transitionToState(this);
+            embC_applyNs += System.nanoTime() - embA0;
         }
     }
 

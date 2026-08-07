@@ -174,6 +174,192 @@ root.getChildren().add(r);
 @DefaultProperty("root")
 public class Scene implements EventTarget {
 
+    // ===== EMBRACE FULL PULSE SPLIT ==============================================
+    // Arm AC showed the pulse splits ~3 ways: CSS 34-41%, layout 27-34%, "other" 25-39%.
+    // "other" had never been examined. This brackets every remaining phase.
+    // NOTE: `wait` covers peer.waitForRenderingToComplete()/waitForSynchronization(),
+    // which BLOCK on the render thread - time there is not necessarily our CPU, it can be
+    // the render pipeline being slow or genuine idling. Interpret it separately.
+    static long embQ_total, embQ_pre, embQ_css, embQ_layout, embQ_post,
+                embQ_bounds, embQ_wait, embQ_sync, embQ_release;
+    static long embQ_pulses, embQ_slow, embQ_reports, embQ_startNs, embQ_nanoNs;
+    static long embQ_preT, embQ_cssT, embQ_layoutT, embQ_postT, embQ_boundsT,
+                embQ_waitT, embQ_syncT, embQ_releaseT;
+    static final long EMBQ_SLOW_NS = 150L * 1000000L;   // continuous: report every slow pulse
+    // snapshots taken at pulse start so each report shows only THAT pulse's work
+    static long embQ_cNodes0, embQ_cClean0, embQ_cReapply0, embQ_cReapplyNs0,
+                embQ_cApply0, embQ_cApplyNs0;
+    static long embQ_cMatch0, embQ_cMatchNs0;
+    // taken at the END of doCSSPass, so CSS work inside the bracket can be told apart from
+    // CSS work driven by the layout pass
+    static long embQ_cMatchNsAtCss, embQ_cApplyNsAtCss, embQ_cMatchAtCss, embQ_cApplyAtCss;
+    static long embQ_vGetCell0, embQ_vGetCellNs0, embQ_vSetIdx0, embQ_vSetIdxNs0,
+                embQ_vSize0, embQ_vSizeNs0, embQ_vRealize0, embQ_vRecalc0, embQ_vRecalcNs0;
+
+    /** The scene whose pulse is currently running, captured so the static report can label itself. */
+    static Scene embQScene;
+
+    /** Labels the pulse with what is on screen, so freezes tie to user actions. */
+    private static String embWhere() {
+        try {
+            final Scene sc = embQScene;
+            if (sc == null) return "win=?";
+            final javafx.stage.Window w = sc.getWindow();
+            String title = "?";
+            if (w instanceof javafx.stage.Stage) {
+                final String t = ((javafx.stage.Stage) w).getTitle();
+                if (t != null && !t.isEmpty()) title = t;
+            }
+            final javafx.scene.Parent r = sc.getRoot();
+            return "win='" + title + "' root=" + (r == null ? "null" : r.getClass().getSimpleName())
+                 + " focus=" + (sc.getFocusOwner() == null ? "none" : sc.getFocusOwner().getClass().getSimpleName());
+        } catch (Throwable t) {
+            return "win=?";
+        }
+    }
+    static final long EMBQ_EVERY = 1000;
+
+    static {
+        long w = 0;
+        for (int i = 0; i < 10000; i++) w += System.nanoTime();
+        long c0 = System.nanoTime();
+        for (int i = 0; i < 100000; i++) w += System.nanoTime();
+        embQ_nanoNs = ((System.nanoTime() - c0) * 1000L) / 100000L;
+        System.err.println("EMBRACE_PULSE2: init. nanoTime ~" + (embQ_nanoNs / 1000.0)
+                + " ns/call (warm=" + (w != 0) + ")");
+        System.err.flush();
+    }
+
+    // EMBRACE sync attribution: synchronizeSceneNodes walks dirtyNodes calling syncPeer().
+    // The dirty-node COUNT is the datum that matters alongside the time.
+    static long embS_syncAllCalls, embS_syncAllNodes, embS_syncAllNs;
+    static long embS_dirtyLoops, embS_dirtyNodes, embS_dirtyNs, embS_maxDirty;
+    static final java.util.HashMap<String, long[]> embS_byClass = new java.util.HashMap<>();
+
+    static String embSyncTop(int top) {
+        final java.util.List<java.util.Map.Entry<String, long[]>> es =
+                new java.util.ArrayList<>(embS_byClass.entrySet());
+        es.sort((a, b) -> Long.compare(b.getValue()[0], a.getValue()[0]));
+        final StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < es.size() && i < top; i++) {
+            final java.util.Map.Entry<String, long[]> e = es.get(i);
+            if (i > 0) sb.append(' ');
+            sb.append(e.getKey()).append('=').append(e.getValue()[0] / 1000000L)
+              .append("ms/").append(e.getValue()[1]);
+        }
+        return sb.toString();
+    }
+
+    private static String embMs(long ns) { return (ns / 1000000L) + "ms"; }
+    private static String embPct(long part, long whole) {
+        return whole > 0 ? (part * 100L / whole) + "%" : "0%";
+    }
+
+    static void embQSlow(long t) {
+        embQ_slow++;
+        final long known = embQ_preT + embQ_cssT + embQ_layoutT + embQ_postT
+                         + embQ_boundsT + embQ_waitT + embQ_syncT + embQ_releaseT;
+        System.err.println("EMBRACE_PULSE2_SLOW #" + embQ_slow
+                + " pulse=" + embMs(t)
+                + " || pre=" + embMs(embQ_preT)
+                + " css=" + embMs(embQ_cssT)
+                + " layout=" + embMs(embQ_layoutT)
+                + " post=" + embMs(embQ_postT)
+                + " bounds=" + embMs(embQ_boundsT)
+                + " WAIT=" + embMs(embQ_waitT)
+                + " sync=" + embMs(embQ_syncT)
+                + " release=" + embMs(embQ_releaseT)
+                + " unaccounted=" + embMs(t - known)
+                + " || biggest: css=" + embPct(embQ_cssT, t)
+                + " layout=" + embPct(embQ_layoutT, t)
+                + " WAIT=" + embPct(embQ_waitT, t)
+                + " sync=" + embPct(embQ_syncT, t));
+        System.err.println("   WHERE " + embWhere());
+        final long dN = Node.embC_nodes - embQ_cNodes0;
+        final long dCl = Node.embC_clean - embQ_cClean0;
+        final long dRe = Node.embC_reapply - embQ_cReapply0;
+        final long dReNs = Node.embC_reapplyNs - embQ_cReapplyNs0;
+        final long dAp = Node.embC_apply - embQ_cApply0;
+        final long dApNs = Node.embC_applyNs - embQ_cApplyNs0;
+        System.err.println("   CSSPASS(thisPulse) nodesVisited=" + dN
+                + " cleanSkipped=" + dCl
+                + " || MATCHING reapplyCss=" + dRe + "/" + (dReNs / 1000000L) + "ms"
+                + " || APPLYING transitionToState=" + dAp + "/" + (dApNs / 1000000L) + "ms"
+                + " || pctOfCss: matching=" + (embQ_cssT > 0 ? (dReNs * 100L / embQ_cssT) : 0) + "%"
+                + " applying=" + (embQ_cssT > 0 ? (dApNs * 100L / embQ_cssT) : 0) + "%"
+                + " (reapplyCss time is INCLUSIVE of child recursion)");
+        final long dMa = Node.embC_match - embQ_cMatch0;
+        final long dMaNs = Node.embC_matchNs - embQ_cMatchNs0;
+        final long maInCss = embQ_cMatchNsAtCss - embQ_cMatchNs0;
+        final long apInCss = embQ_cApplyNsAtCss - embQ_cApplyNs0;
+        System.err.println("   CSSSPLIT2(thisPulse) MATCH createStyleHelper=" + dMa
+                + "/" + (dMaNs / 1000000L) + "ms EXCLUSIVE"
+                + (dMa > 0 ? (" (" + (dMaNs / Math.max(1L, dMa) / 1000L) + "us each)") : "")
+                + " [inCssPass=" + (maInCss / 1000000L) + "ms"
+                + " outsideCssPass=" + ((dMaNs - maInCss) / 1000000L) + "ms]"
+                + " || APPLY=" + (dApNs / 1000000L) + "ms"
+                + " [inCssPass=" + (apInCss / 1000000L) + "ms"
+                + " outsideCssPass=" + ((dApNs - apInCss) / 1000000L) + "ms]"
+                + " || pctOfPULSE: match=" + (t > 0 ? (dMaNs * 100L / t) : 0) + "%"
+                + " apply=" + (t > 0 ? (dApNs * 100L / t) : 0) + "%"
+                + " || cssBracket=" + (embQ_cssT / 1000000L) + "ms of pulse=" + (t / 1000000L) + "ms");
+        System.err.println("   LAYOUT_BY_CLASS(thisPulse) " + Parent.embLayTop(7));
+        System.err.println("   LAYOUT_SUMMARY(thisPulse)  " + Parent.embLaySummary());
+        final long dGetCell = javafx.scene.control.skin.VirtualFlow.embV_getCell - embQ_vGetCell0;
+        final long dSetIdx = javafx.scene.control.skin.VirtualFlow.embV_setIdx - embQ_vSetIdx0;
+        final long dSetIdxNs = javafx.scene.control.skin.VirtualFlow.embV_setIdxNs - embQ_vSetIdxNs0;
+        final long dSize = javafx.scene.control.skin.VirtualFlow.embV_size - embQ_vSize0;
+        final long dRealize = javafx.scene.control.skin.VirtualFlow.embV_sizeRealize - embQ_vRealize0;
+        final long dRecalc = javafx.scene.control.skin.VirtualFlow.embV_recalc - embQ_vRecalc0;
+        final long dRecalcNs = javafx.scene.control.skin.VirtualFlow.embV_recalcNs - embQ_vRecalcNs0;
+        System.err.println("   VFLOW(thisPulse) getCell=" + dGetCell
+                + " setCellIndex=" + dSetIdx + "/" + (dSetIdxNs / 1000000L) + "ms"
+                + (dSetIdx > 0 ? (" (" + (dSetIdxNs / 1000000L / Math.max(1, dSetIdx)) + "ms each)") : "")
+                + " getOrCreateCellSize=" + dSize + " (realized=" + dRealize + ")"
+                + " recalcEst=" + dRecalc + "/" + (dRecalcNs / 1000000L) + "ms"
+                + " || state: cellCount=" + javafx.scene.control.skin.VirtualFlow.embVCellCount
+                + " cells=" + javafx.scene.control.skin.VirtualFlow.embVCells
+                + " pile=" + javafx.scene.control.skin.VirtualFlow.embVPile
+                + " fixed=" + javafx.scene.control.skin.VirtualFlow.embVFixed
+                + "/" + javafx.scene.control.skin.VirtualFlow.embVFixedSize);
+        System.err.println("   SYNC  dirtyLoops=" + embS_dirtyLoops
+                + " dirtyNodesTotal=" + embS_dirtyNodes
+                + " maxDirtyInOnePulse=" + embS_maxDirty
+                + " dirtyLoopTime=" + embMs(embS_dirtyNs)
+                + " | syncAllCalls=" + embS_syncAllCalls
+                + " syncAllNodes=" + embS_syncAllNodes
+                + " syncAllTime=" + embMs(embS_syncAllNs));
+        System.err.println("   SYNC_BY_CLASS " + embSyncTop(7));
+        System.err.flush();
+    }
+
+    static void embQReport() {
+        embQ_reports++;
+        final long t = embQ_total;
+        if (t == 0) return;
+        final long known = embQ_pre + embQ_css + embQ_layout + embQ_post
+                         + embQ_bounds + embQ_wait + embQ_sync + embQ_release;
+        System.err.println("EMBRACE_PULSE2_CUM #" + embQ_reports
+                + " pulses=" + embQ_pulses + " total=" + embMs(t)
+                + " || pre=" + embPct(embQ_pre, t)
+                + " css=" + embPct(embQ_css, t)
+                + " layout=" + embPct(embQ_layout, t)
+                + " post=" + embPct(embQ_post, t)
+                + " bounds=" + embPct(embQ_bounds, t)
+                + " WAIT=" + embPct(embQ_wait, t)
+                + " sync=" + embPct(embQ_sync, t)
+                + " release=" + embPct(embQ_release, t)
+                + " unaccounted=" + embPct(t - known, t)
+                + " || abs: css=" + embMs(embQ_css)
+                + " layout=" + embMs(embQ_layout)
+                + " WAIT=" + embMs(embQ_wait)
+                + " sync=" + embMs(embQ_sync)
+                + " || slow=" + embQ_slow);
+        System.err.flush();
+    }
+    // ===== END EMBRACE FULL PULSE SPLIT ==========================================
+
+
     private double widthSetByUser = -1.0;
     private double heightSetByUser = -1.0;
     private boolean sizeInitialized = false;
@@ -2471,19 +2657,34 @@ public class Scene implements EventTarget {
             // scene and then create the dirty nodes array list
             if (Scene.this.dirtyNodes == null) {
                 // must do this recursively
-                syncAll(getRoot());
+                embS_syncAllCalls++;
+                final long embSA0 = System.nanoTime();
+                embS_syncAllNodes += syncAll(getRoot());
+                embS_syncAllNs += System.nanoTime() - embSA0;
                 dirtyNodes = new Node[MIN_DIRTY_CAPACITY];
 
             } else {
                 // This is not the first time this scene has been synchronized,
                 // so we will only synchronize those nodes that need it
+                embS_dirtyLoops++;
+                embS_dirtyNodes += dirtyNodesSize;
+                if (dirtyNodesSize > embS_maxDirty) embS_maxDirty = dirtyNodesSize;
+                final long embDL0 = System.nanoTime();
                 for (int i = 0 ; i < dirtyNodesSize; ++i) {
                     Node node = dirtyNodes[i];
                     dirtyNodes[i] = null;
                     if (node.getScene() == Scene.this) {
+                            final long embN0 = System.nanoTime();
                             node.syncPeer();
+                            final long embNDt = System.nanoTime() - embN0;
+                            final String embC = node.getClass().getSimpleName();
+                            long[] embSl = embS_byClass.get(embC);
+                            if (embSl == null) { embSl = new long[2]; embS_byClass.put(embC, embSl); }
+                            embSl[0] += embNDt;
+                            embSl[1]++;
                         }
                     }
+                embS_dirtyNs += System.nanoTime() - embDL0;
                 dirtyNodesSize = 0;
             }
 
@@ -2570,6 +2771,39 @@ public class Scene implements EventTarget {
 
         @Override
         public void pulse() {
+            embQ_startNs = System.nanoTime();
+            embQ_preT = 0; embQ_cssT = 0; embQ_layoutT = 0; embQ_postT = 0;
+            embQ_boundsT = 0; embQ_waitT = 0; embQ_syncT = 0; embQ_releaseT = 0;
+            embQScene = Scene.this;
+            embQ_cNodes0 = Node.embC_nodes; embQ_cClean0 = Node.embC_clean;
+            embQ_cReapply0 = Node.embC_reapply; embQ_cReapplyNs0 = Node.embC_reapplyNs;
+            embQ_cApply0 = Node.embC_apply; embQ_cApplyNs0 = Node.embC_applyNs;
+            embQ_cMatch0 = Node.embC_match; embQ_cMatchNs0 = Node.embC_matchNs;
+            Parent.embLayReset();
+            embQ_vGetCell0 = javafx.scene.control.skin.VirtualFlow.embV_getCell;
+            embQ_vGetCellNs0 = javafx.scene.control.skin.VirtualFlow.embV_getCellNs;
+            embQ_vSetIdx0 = javafx.scene.control.skin.VirtualFlow.embV_setIdx;
+            embQ_vSetIdxNs0 = javafx.scene.control.skin.VirtualFlow.embV_setIdxNs;
+            embQ_vSize0 = javafx.scene.control.skin.VirtualFlow.embV_size;
+            embQ_vSizeNs0 = javafx.scene.control.skin.VirtualFlow.embV_sizeNs;
+            embQ_vRealize0 = javafx.scene.control.skin.VirtualFlow.embV_sizeRealize;
+            embQ_vRecalc0 = javafx.scene.control.skin.VirtualFlow.embV_recalc;
+            embQ_vRecalcNs0 = javafx.scene.control.skin.VirtualFlow.embV_recalcNs;
+            try {
+                embPulseImpl();
+            } finally {
+                final long dt = System.nanoTime() - embQ_startNs;
+                embQ_total += dt;
+                embQ_pre += embQ_preT; embQ_css += embQ_cssT; embQ_layout += embQ_layoutT;
+                embQ_post += embQ_postT; embQ_bounds += embQ_boundsT; embQ_wait += embQ_waitT;
+                embQ_sync += embQ_syncT; embQ_release += embQ_releaseT;
+                embQ_pulses++;
+                if (dt > EMBQ_SLOW_NS) embQSlow(dt);
+                if (embQ_pulses % EMBQ_EVERY == 0) embQReport();
+            }
+        }
+
+        private void embPulseImpl() {
             if (Scene.this.tracker != null) {
                 Scene.this.tracker.pulse();
             }
@@ -2589,15 +2823,23 @@ public class Scene implements EventTarget {
                 }
             }
 
+            final long embA = System.nanoTime();
+            embQ_preT = embA - embQ_startNs;
             if (PULSE_LOGGING_ENABLED) {
                 PulseLogger.newPhase("CSS Pass");
             }
             Scene.this.doCSSPass();
+            final long embB = System.nanoTime();
+            embQ_cssT = embB - embA;
+            embQ_cMatchNsAtCss = Node.embC_matchNs; embQ_cApplyNsAtCss = Node.embC_applyNs;
+            embQ_cMatchAtCss = Node.embC_match;     embQ_cApplyAtCss = Node.embC_apply;
 
             if (PULSE_LOGGING_ENABLED) {
                 PulseLogger.newPhase("Layout Pass");
             }
             Scene.this.doLayoutPass();
+            final long embC = System.nanoTime();
+            embQ_layoutT = embC - embB;
 
             // run any scene post pulse listeners immediately _after_ css / layout,
             // and before scene synchronization
@@ -2606,20 +2848,26 @@ public class Scene implements EventTarget {
                     r.run();
                 }
             }
+            embQ_postT = System.nanoTime() - embC;
 
             boolean dirty = dirtyNodes == null || dirtyNodesSize != 0 || !isDirtyEmpty();
             if (dirty) {
                 if (PULSE_LOGGING_ENABLED) {
                     PulseLogger.newPhase("Update bounds");
                 }
+                final long embD = System.nanoTime();
                 getRoot().updateBounds();
+                embQ_boundsT = System.nanoTime() - embD;
                 if (peer != null) {
                     try {
                         if (PULSE_LOGGING_ENABLED) {
                             PulseLogger.newPhase("Waiting for previous rendering");
                         }
+                        final long embE = System.nanoTime();
                         peer.waitForRenderingToComplete();
                         peer.waitForSynchronization();
+                        final long embF = System.nanoTime();
+                        embQ_waitT = embF - embE;
                         // synchronize scene properties
                         if (PULSE_LOGGING_ENABLED) {
                             PulseLogger.newPhase("Copy state to render graph");
@@ -2631,8 +2879,11 @@ public class Scene implements EventTarget {
                         Scene.this.mouseHandler.pulse();
                         // Tell the scene peer that it needs to repaint
                         peer.markDirty();
+                        embQ_syncT = System.nanoTime() - embF;
                     } finally {
+                        final long embG = System.nanoTime();
                         peer.releaseSynchronization(true);
+                        embQ_releaseT = System.nanoTime() - embG;
                     }
                 } else {
                     if (PULSE_LOGGING_ENABLED) {
