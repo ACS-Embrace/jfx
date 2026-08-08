@@ -53,8 +53,21 @@ git diff HEAD <upstream-commit> -- modules/javafx.graphics/src/main/java/<packag
 
 ## 3. Rebuild and verify
 
+**On an SDK you have not patched before — a new platform, a new Gluon release, an unfamiliar machine —
+check it is a valid base first.** A version label is not proof: two SDKs can carry the same version and
+different Java, and patching the wrong base fails *silently*.
+
+```sh
+embrace/tools/check-base.sh /path/to/stock/sdk
+```
+
+It compares every source file in the SDK's `src.zip` against the blob git already has at the base tag, and
+only fails if something that differs is **also** touched by `embrace/release`. Differences elsewhere are
+Gluon's own platform work.
+
 ```sh
 embrace/tools/build-sdk.sh embrace/release
+embrace/tools/build-sdk.sh embrace/release --sdk /path/to/ios/sdk   # another platform, same ref
 ```
 
 Takes **any git ref**, so `build-sdk.sh <commit>` gives you one patch in isolation. It derives the
