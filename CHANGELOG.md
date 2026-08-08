@@ -28,6 +28,11 @@ labelled as such rather than quoted as an effect.
 
 Tooling only; the patches themselves are unchanged from `v1.0.0`, so no new tag yet.
 
+- **New `embrace/tools/check-base.sh`** answers the question the tooling could not: *is this stock SDK a
+  valid base to patch at all?* It compares every source file in an SDK's `src.zip` against the blob git
+  holds at the base tag, and fails only if something differing is **also** touched by `embrace/release`.
+  Run it on any SDK not patched before — a version label is not proof, and patching the wrong base fails
+  *silently*.
 - **`verify-sdk.sh` gate 5 now sweeps every class in every jar** for its class file version, instead of
   reading only the marker. The marker is compiled by a separate `javac` call, so it could be 61 while
   the patched classes were not — the gate could have passed on an SDK that breaks the Java 17 line. On
@@ -35,6 +40,19 @@ Tooling only; the patches themselves are unchanged from `v1.0.0`, so no new tag 
 - **Gate 3 no longer reports a check it did not run.** Without a deletion list it printed "no upstream
   deletions at this ref, nothing to check", which reads as a pass on a release that *does* delete
   `StyleClassSet`. It now says the check was skipped and why.
+
+### iOS, now verified rather than assumed (2026-08-08)
+
+`check-base.sh` against both stock SDKs shows them **identical in every respect**: 2,292 source files
+byte-identical to upstream `21+12`, the same **single** differing file
+(`javafx.graphics/com/sun/javafx/tk/quantum/WindowStage.java`, which no patch touches), and the same 110
+SDK-only files (109 generated WebKit DOM bindings, one build-stamped `VersionInfo.java`). The iOS build
+from `embrace-jfx-21+12-v1.0.0` produced exactly the same result as Android: 259 files, 1,041 classes,
+zero errors, all gates green.
+
+**So the v1.0.0 patches apply to iOS unchanged, and "the Java is platform-independent, only the SDK
+differs" is proven at whole-SDK level rather than assumed.** The iOS **device run is still outstanding** —
+structural checks cannot establish that it renders.
 
 ## `embrace-jfx-21+12-v1.0.0` — 2026-08-08
 
