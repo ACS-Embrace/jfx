@@ -51,8 +51,16 @@ from `embrace-jfx-21+12-v1.0.0` produced exactly the same result as Android: 259
 zero errors, all gates green.
 
 **So the v1.0.0 patches apply to iOS unchanged, and "the Java is platform-independent, only the SDK
-differs" is proven at whole-SDK level rather than assumed.** The iOS **device run is still outstanding** —
-structural checks cannot establish that it renders.
+differs" is proven at whole-SDK level rather than assumed.**
+
+**The iOS device run passed, screenshot-verified on a real iPhone.** The spanned table renders correctly in
+both normal and maximised layouts: cell background colours, coloured text, row striping, borders, checkbox
+skins, and — the sharpest signal available — a **`:focused` pseudo-class** ring and a styled active tab.
+This release reshapes exactly that machinery (`PseudoClassState`, `ImmutablePseudoClassSetsCache`,
+`BitSet`), so pseudo-class states rendering correctly is stronger evidence than the colours are. Column
+spanning works in both layouts.
+
+Ran on the **Java 17** Substrate line. The GraalVM 23 line is still untested.
 
 ## `embrace-jfx-21+12-v1.0.0` — 2026-08-08
 
