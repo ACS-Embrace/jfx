@@ -26,6 +26,7 @@ attribution under the GPL.
 
 | Path | What |
 |---|---|
+| `embrace/tools/check-base.sh` | **run this first on an unfamiliar SDK** — is it a valid base to patch? |
 | `embrace/tools/build-sdk.sh` | produce a patched SDK from any git ref |
 | `embrace/tools/verify-sdk.sh` | the gates a patched SDK must pass |
 | `embrace/tools/measure/` | parse and compare on-device captures |
