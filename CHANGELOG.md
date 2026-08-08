@@ -24,6 +24,18 @@ labelled as such rather than quoted as an effect.
 
 ---
 
+## Unreleased
+
+Tooling only; the patches themselves are unchanged from `v1.0.0`, so no new tag yet.
+
+- **`verify-sdk.sh` gate 5 now sweeps every class in every jar** for its class file version, instead of
+  reading only the marker. The marker is compiled by a separate `javac` call, so it could be 61 while
+  the patched classes were not — the gate could have passed on an SDK that breaks the Java 17 line. On
+  `v1.0.0` the highest version across all six jars is 61.
+- **Gate 3 no longer reports a check it did not run.** Without a deletion list it printed "no upstream
+  deletions at this ref, nothing to check", which reads as a pass on a release that *does* delete
+  `StyleClassSet`. It now says the check was skipped and why.
+
 ## `embrace-jfx-21+12-v1.0.0` — 2026-08-08
 
 First release. Base: upstream JavaFX **`21+12`**, which is what Gluon's `21-ea+11.3` static SDK
