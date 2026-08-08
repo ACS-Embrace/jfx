@@ -123,6 +123,24 @@ git push origin embrace/release "embrace-jfx-21+12-vX.Y.Z"
 **A figure inside the noise floor must be labelled as such, not quoted as an effect.** The measured
 floor is 100–138% on large operations. See `embrace/measurements/embrace-jfx-21+12-v1.0.0.md`.
 
+### Publishing the SDK for builds that cannot run the tooling
+
+```sh
+embrace/tools/publish-sdk.sh <tag> android-aarch64 ~/jfx-sdk-<sha>
+embrace/tools/publish-sdk.sh <tag> ios-arm64       ~/jfx-sdk-<sha>-ios
+```
+
+It verifies before publishing, names the asset exactly as Substrate will request it, and **fails if
+GitHub stores a different name** — a silently renamed asset is a 404 at build time.
+
+**The asset name is not cosmetic.** Substrate requests
+`openjfx-${DEFAULT_JAVAFX_STATIC_SDK_VERSION}-${target}-static.zip`, so the published SDK version and the
+constant in the Substrate fork have to agree. That version is **not** the release tag: the tag carries the
+upstream JavaFX base (`21+12`), the constant carries the Gluon SDK version (`21-ea+11.3`). See
+`embrace/docs/chain.md`.
+
+Nothing else needs publishing — Substrate generates its own `.md5` after unzipping and never fetches one.
+
 ## 6. Gotchas
 
 **Run `git` from Windows, not WSL.** WSL only needs to run the compiler.
