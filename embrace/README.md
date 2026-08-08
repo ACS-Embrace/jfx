@@ -89,6 +89,11 @@ export JAVAFX_STATIC_SDK_PATH=~/jfx-sdk-<sha>
 # then build the app as usual; Substrate picks the SDK up from that variable
 ```
 
+**Working on the patches themselves?** Open this repo in Claude Code and run **`/patch-jfx`**. It covers
+picking the right branch, taking whole package trees at one upstream revision, rebuilding, the device test
+and its screenshot requirement, cutting a release, and the handful of ways this repo bites (including two
+that cost real time). `CLAUDE.md` carries the hard rules.
+
 `--release 17` is not incidental. Class file compatibility runs one way: a Java-17 native-image cannot
 read class file 66, but a newer one reads class file 61 perfectly well. Targeting 17 therefore produces
 **one** SDK that works on both the current Gluon GraalVM 22.1.0.1 line and the newer GraalVM 23 line.
