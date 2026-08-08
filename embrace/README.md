@@ -31,7 +31,10 @@ attribution under the GPL.
 | `embrace/tools/measure/` | parse and compare on-device captures |
 | `embrace/tools/instruments/` | the generators that produced the profiler branch |
 | `embrace/measurements/` | the numbers behind each release, with environment and exact steps |
-| `embrace/docs/` | the chain to a built app, measuring, licensing |
+| [`embrace/docs/chain.md`](docs/chain.md) | from a change here to a built app, and every version bump involved |
+| [`embrace/docs/measuring.md`](docs/measuring.md) | the device, the exact flow, and how to compare runs |
+| [`embrace/docs/licensing.md`](docs/licensing.md) | GPLv2 + Classpath exception, and what it requires of us |
+| [`CHANGELOG.md`](../CHANGELOG.md) | releases, the tag scheme, and what each patch is worth |
 
 ## Branches
 
