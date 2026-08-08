@@ -1,0 +1,89 @@
+# Changelog
+
+Embrace's patches to JavaFX. Upstream's own history is not repeated here; this records only what we
+add on top, and what each addition is measured to be worth.
+
+## Tag scheme
+
+```
+embrace-jfx-<base>-vMAJOR.MINOR.PATCH
+```
+
+`<base>` is the **upstream JavaFX tag the patches apply to**, carried in the tag name deliberately. Two
+releases with different bases are not comparable and cannot be swapped for each other, and the failure
+that cost this project two days was caused by files at mixed revisions. Making the base impossible to
+misread is worth the longer tag.
+
+- **MAJOR** — the base moved, or a patch changed behaviour incompatibly.
+- **MINOR** — a patch added or removed.
+- **PATCH** — a fix or tooling change with no effect on what the patches do.
+
+Every release carries a measurements file under `embrace/measurements/<tag>.md` with the device, the
+exact steps, the per-patch figures and the noise floor. A figure that falls inside the noise floor is
+labelled as such rather than quoted as an effect.
+
+---
+
+## `embrace-jfx-21+12-v1.0.0` — 2026-08-08
+
+First release. Base: upstream JavaFX **`21+12`**, which is what Gluon's `21-ea+11.3` static SDK
+contains (verified by blob hash: the SDK's Java is pristine upstream, one one-line difference across the
+entire SDK, unrelated to CSS).
+
+Measurements: [`embrace/measurements/embrace-jfx-21+12-v1.0.0.md`](embrace/measurements/embrace-jfx-21+12-v1.0.0.md)
+
+### Added
+
+**Backport of JDK-8322964 — optimise the performance of CSS selector matching.**
+Taken as the entire CSS subsystem at upstream `b08d7bbf83`, not as cherry-picked commits. The
+functional change comes from four upstream commits: `5e145cc06e` (8199216), `1dff7a1618` (8322795, a
+mandatory guard against a 10x regression the prerequisite introduces), `b08d7bbf83` (8322964, the
+target) and `48be7d36d5` (8324182). Deletes `StyleClassSet`, adds `CssUtil`, `FixedCapacitySet` and
+`ImmutablePseudoClassSetsCache`.
+
+**Fix for a quadratic scan in `StyleManager.RefList.add` (ours, not upstream).**
+`add()` scanned the whole list on every call, dereferencing a weak reference per entry, to decide
+whether the key was already present. The list holds one entry per distinct `Parent` using a stylesheet,
+so the cost is O(nodes × parents). Measured at **178,546,175 scan iterations for a single screen**,
+about 111 ns each, roughly 19.8 s inside one CSS pass. Replaced with an `IdentityHashMap` membership
+index — the test `add()` performs is identity-based, so this is an exact substitute, and the list, its
+ordering and its `WeakReference` semantics are unchanged. Scan iterations drop to **2,339,346, a 98.7%
+reduction**. This defect is present in current JavaFX master.
+
+### Measured
+
+On a Huawei P20 Lite, over a fixed hand-driven flow:
+
+| | freeze time | |
+|---|---:|---:|
+| stock | 49,987 ms / 49.99 s | |
+| + backport only | 44,261 ms / 44.26 s | **-11%** ⚠️ inside the noise floor |
+| + our fix only | 22,013 ms / 22.01 s | **-56%** |
+| + both | **14,446 ms / 14.45 s** | **-71%** |
+
+Worst single operation, maximising a large table: **13,343 ms → 1,606 ms**.
+
+**The order matters, and it is not intuitive.** Both patches live inside the same method, which is 91%
+of freeze time unpatched. Our fix removes a scan accounting for ~93% of matching time on the worst
+operation; only then does the upstream commit have anything substantial left to optimise. **So the
+upstream backport alone is worth nothing measurable, and our fix is effectively a prerequisite for it.**
+On medians of three passes the backport contributes **-28%** once our fix is present.
+
+### Verified
+
+- The backported tree is **byte-identical** to upstream `b08d7bbf83` over the CSS paths.
+- Compiles at `--release 17` with zero errors, so one SDK serves both the current Gluon GraalVM
+  `22.1.0.1` (Java 17) line and the newer GraalVM 23 line.
+- `StyleClassSet` removed with **no dangling references anywhere in the SDK**.
+- **Screenshot-verified rendering on a real device**, on the shipping build with no profiler in it.
+  Structural checks cannot establish this: broken style matching runs *fast* and leaves a healthy log,
+  which is how four earlier builds were wrongly recorded as working.
+- Whole-session device log: zero `NoSuchMethodError`, `NoClassDefFoundError` or
+  `IncompatibleClassChangeError`; one pre-existing, unrelated `SocketException`.
+
+### Not verified
+
+- **iOS.** The same patch source should apply with only the SDK path changed, but no iOS SDK has been
+  patched or run yet, and it is unconfirmed whether the iOS SDK's JavaFX is also pristine `21+12`.
+- **The GraalVM 23 line.** Class file 61 is readable by a newer native-image and the patches have been
+  observed running on GraalVM 23 previously, but not from a `--release`-built SDK.
