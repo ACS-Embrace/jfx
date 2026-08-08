@@ -29,6 +29,7 @@ attribution under the GPL.
 | `embrace/tools/check-base.sh` | **run this first on an unfamiliar SDK** — is it a valid base to patch? |
 | `embrace/tools/build-sdk.sh` | produce a patched SDK from any git ref |
 | `embrace/tools/verify-sdk.sh` | the gates a patched SDK must pass |
+| `embrace/tools/publish-sdk.sh` | package a built SDK under the name Substrate requests, and upload it to the release |
 | `embrace/tools/measure/` | parse and compare on-device captures |
 | `embrace/tools/instruments/` | the generators that produced the profiler branch |
 | `embrace/measurements/` | the numbers behind each release, with environment and exact steps |
