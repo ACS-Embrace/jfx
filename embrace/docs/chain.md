@@ -90,18 +90,44 @@ too new. **Whether native-image 23 accepts the patched SDK end to end has not be
 work recorded publishing `0.1.30-SNAPSHOT`. Reconcile that before touching the long path, rather than
 guessing which is live.
 
-## iOS
+## iOS, and any other platform
 
 The JavaFX Java code is platform-independent. **Only the prebuilt static SDK differs**, so the same ref
-builds both platforms and there is no second code base to keep in step:
+builds every platform and there is no second code base to keep in step:
 
 ```sh
-embrace/tools/build-sdk.sh embrace/release --sdk /path/to/ios/static/sdk
+embrace/tools/check-base.sh /path/to/stock/sdk          # FIRST - is it a valid base?
+embrace/tools/build-sdk.sh  embrace/release --sdk /path/to/stock/sdk
 ```
 
-The iOS SDK comes off the Mac used for iOS deployment. **Check first** whether its JavaFX is also
-pristine upstream `21+12` — the blob-hash proof was run against the Android SDK only, and if iOS differs
-then the single-source assumption needs revisiting before anything is built on it.
+**Verified 2026-08-08, not assumed.** `check-base.sh` was run against both stock SDKs and they are
+identical in every respect: **2,292 source files byte-identical to upstream `21+12`**, the same **single**
+differing file (`javafx.graphics/com/sun/javafx/tk/quantum/WindowStage.java`, which no patch touches), and
+the same 110 SDK-only files (109 generated WebKit DOM bindings, one build-stamped `VersionInfo.java`). The
+iOS build then produced exactly the same result as Android: 259 files, 1,041 classes, zero errors.
+
+**Always run `check-base.sh` on an SDK you have not patched before.** A version label is not proof: two
+SDKs can carry the same version and different Java, and the failure mode for patching the wrong base is
+silent.
+
+### Where the SDKs live on the Mac
+
+```
+~/.gluon/substrate/javafxStaticSdk/<version>/<target>/sdk
+~/.gluon/substrate/openjfx-<version>-<target>-static.zip     # the downloaded artifact
+```
+
+Observed 2026-08-08: versions `21-ea+11.1`, `21-ea+11.2`, `21-ea+11.3`, `24-ea+7.1`; targets
+**`ios-arm64`** (note: *not* `ios-aarch64`), `darwin-aarch64`, `darwin-x86_64`. The `24-ea+7.1` line is
+the JavaFX 24 that was rejected for a render regression — leave it alone.
+
+**Prefer the zip over the unpacked directory** when moving an SDK between machines: it is a single file
+and it is the pristine artifact rather than a possibly-modified copy.
+
+**A `darwin-x86_64` static SDK exists at the same version**, so these patches would apply to a
+native-image **Mac** build too. That is not a current path — the Mac installers are jpackage builds of a
+normal JVM app, which use ordinary JavaFX jars and no static SDK — but if `gluonfx.target=host` is ever
+built on the Mac, the same tooling covers it with no changes.
 
 ## Rebuilding a past release
 
