@@ -45,7 +45,10 @@ fi
 # THE gate that would have caught the two-day failure. b08d7bbf83 deletes StyleClassSet; if any class
 # anywhere in the SDK still references a deleted type, the build fails at runtime with no useful
 # error - or worse, silently, because the reference sits on a path that only some screens reach.
-if [ -n "$DELETED" ] && [ -s "$DELETED" ]; then
+if [ -z "$DELETED" ]; then
+  echo "   SKIP: no deletion list supplied, so dangling references were NOT checked."
+  echo "         build-sdk.sh passes this automatically; a standalone run cannot know what was removed."
+elif [ -s "$DELETED" ]; then
   while read -r f; do
     m=$(echo "$f" | cut -d/ -f2)
     internal=$(echo "$f" | sed "s#^modules/$m/src/main/java/##; s#\.java\$##")
@@ -72,14 +75,26 @@ done
 # One artifact must serve both substrate lines. Class file compatibility runs one way: a Java-17
 # native-image cannot read class file 66, but the GraalVM 23 line reads 61 fine. So anything above 61
 # in the classes WE produced would silently break the currently shipping line.
-MAXCF=$(unzip -p "$SDK/lib/javafx.graphics.jar" 'com/sun/javafx/css/EmbraceCssPatch.class' 2>/dev/null \
-        | od -An -tu1 -j6 -N2 | awk '{print $1*256+$2}')
-if [ -z "$MAXCF" ]; then
-  fail "could not read the marker's class file version"
-elif [ "$MAXCF" -le 61 ]; then
-  ok "marker class file version $MAXCF (<= 61, so both substrate lines can read it)"
+# Checking only the marker was NOT enough: the marker is compiled by a separate javac call, so it can
+# be 61 while the patched classes are not. That would let this gate pass on an SDK that breaks the
+# Java 17 line. Sweep every class in every jar instead.
+TMPCF=$(mktemp -d)
+WORST=0; WORSTNAME=""
+for j in "$SDK"/lib/javafx.*.jar; do
+  rm -rf "$TMPCF/x"; mkdir -p "$TMPCF/x"
+  ( cd "$TMPCF/x" && unzip -qq -o "$j" '*.class' 2>/dev/null ) || true
+  while IFS= read -r c; do
+    v=$(od -An -tu1 -j6 -N2 "$c" | awk '{print $1*256+$2}')
+    if [ -n "$v" ] && [ "$v" -gt "$WORST" ]; then WORST=$v; WORSTNAME="$(basename "$j"):${c#"$TMPCF"/x/}"; fi
+  done < <(find "$TMPCF/x" -name '*.class')
+done
+rm -rf "$TMPCF"
+if [ "$WORST" = "0" ]; then
+  fail "could not read any class file version"
+elif [ "$WORST" -le 61 ]; then
+  ok "highest class file version across ALL jars is $WORST (<= 61, so both substrate lines can read it)"
 else
-  fail "marker class file version $MAXCF > 61 - this SDK would break the Java 17 line"
+  fail "class file version $WORST found in $WORSTNAME - above 61, so this SDK would break the Java 17 line"
 fi
 
 echo
