@@ -31,7 +31,10 @@ attribution under the GPL.
 | `embrace/tools/measure/` | parse and compare on-device captures |
 | `embrace/tools/instruments/` | the generators that produced the profiler branch |
 | `embrace/measurements/` | the numbers behind each release, with environment and exact steps |
-| `embrace/docs/` | the chain to a built app, measuring, licensing |
+| [`embrace/docs/chain.md`](docs/chain.md) | from a change here to a built app, and every version bump involved |
+| [`embrace/docs/measuring.md`](docs/measuring.md) | the device, the exact flow, and how to compare runs |
+| [`embrace/docs/licensing.md`](docs/licensing.md) | GPLv2 + Classpath exception, and what it requires of us |
+| [`CHANGELOG.md`](../CHANGELOG.md) | releases, the tag scheme, and what each patch is worth |
 
 ## Branches
 
@@ -85,6 +88,11 @@ embrace/tools/build-sdk.sh embrace/release
 export JAVAFX_STATIC_SDK_PATH=~/jfx-sdk-<sha>
 # then build the app as usual; Substrate picks the SDK up from that variable
 ```
+
+**Working on the patches themselves?** Open this repo in Claude Code and run **`/patch-jfx`**. It covers
+picking the right branch, taking whole package trees at one upstream revision, rebuilding, the device test
+and its screenshot requirement, cutting a release, and the handful of ways this repo bites (including two
+that cost real time). `CLAUDE.md` carries the hard rules.
 
 `--release 17` is not incidental. Class file compatibility runs one way: a Java-17 native-image cannot
 read class file 66, but a newer one reads class file 61 perfectly well. Targeting 17 therefore produces
