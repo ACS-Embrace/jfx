@@ -56,18 +56,47 @@ Substrate elsewhere without changing our fork.** When that happens, prefer makin
 **configurable** (a system property or environment variable) over hardcoding an Embrace host: a forked
 constant has to be re-forked on every upstream merge, whereas a configurable seam survives.
 
-Then the version chain, in order:
+**No checksum file is published, and none is needed** [VERIFIED `FileOps.java:630` and `:695`]. Substrate
+**generates** the `.md5` itself after unzipping and nothing fetches one from the server. The hash file
+exists to detect local corruption on later runs, not to verify provenance. That closes what looked like
+the riskiest part of this route.
 
-1. **Publish** the SDK zip as a release asset on this repo, named to match the zip pattern above. The
-   SDK is only 29 MB.
-2. **Substrate fork** — bump `DEFAULT_JAVAFX_STATIC_SDK_VERSION`, add the configurable URL, publish.
+### Step 1 is done: the assets are published
+
+`embrace/tools/publish-sdk.sh` packages a built SDK under the exact name Substrate will request and
+uploads it to the release. Already done for `embrace-jfx-21+12-v1.0.0`:
+
+| | |
+|---|---|
+| Download base | `https://github.com/ACS-Embrace/jfx/releases/download/embrace-jfx-21+12-v1.0.0/` |
+| Android asset | `openjfx-21-ea-11.3-embrace-1.0.0-android-aarch64-static.zip` (24 MB) |
+| iOS asset | `openjfx-21-ea-11.3-embrace-1.0.0-ios-arm64-static.zip` (27 MB) |
+
+**Both verified fetchable by plain HTTP GET (200).** The `+` in the tag works either literally or as
+`%2B` — both forms return 200, so either can go in the constant.
+
+**Two versions are in play and they are not the same thing.** The release tag carries the **upstream
+JavaFX** base we patch (`21+12`); Substrate's constant carries the **Gluon static SDK** version
+(`21-ea+11.3`). The published SDK version is therefore its own string, `21-ea-11.3-embrace-1.0.0`,
+deliberately **without a `+`** so nothing depends on that character surviving a filename or a URL.
+
+### Steps 2 to 4: the version chain, in order
+
+2. **Substrate fork** — set `DEFAULT_JAVAFX_STATIC_SDK_VERSION = "21-ea-11.3-embrace-1.0.0"`
+   [`Constants.java:141`] and point `JAVAFX_STATIC_URL` [`FileDeps.java:54`] at the download base above.
+   Prefer making that URL **configurable** over hardcoding it: a forked constant must be re-forked on
+   every upstream merge, a configurable seam survives. Publish.
 3. **`gluonfx-maven-plugin` fork** — repoint at the new Substrate version, publish. Embrace publishes
    both to `https://embrace-maven-archive.s3.us-east-2.amazonaws.com/releases/`
    [`EmbraceAPKBuilding/pom.xml:64-66`].
 4. **`EmbraceAPKBuilding/pom.xml:28`** — bump `<gluonfx.maven.plugin.version>`, currently
    `1.1.20-SNAPSHOT`.
-5. **Verify the MD5 path.** A *downloaded* SDK is hash-checked where a custom location is not, so this
-   route must be proven separately rather than assumed from a working env-var build.
+
+Then confirm a build resolves the SDK **by download** rather than by environment variable, since the two
+take different code paths through `FileDeps`.
+
+**Keep the environment-variable route even after this lands.** It is how you test a patch without
+publishing it, and it is the only route that needs no version bumps at all.
 
 ## Two Substrate lines, one SDK
 
