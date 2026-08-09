@@ -28,6 +28,26 @@ labelled as such rather than quoted as an effect.
 
 Tooling only; the patches themselves are unchanged from `v1.0.0`, so no new tag yet.
 
+- **New `embrace/tools/verify-image.sh`** answers the question that comes *after* `verify-sdk.sh`: not
+  "is this SDK patched" but **"is that SDK's code in the binary I am about to install"**. An SDK can be
+  correct on disk and still lose to a stale unpack directory or a second SDK at another version, with
+  nothing in the build log saying so. It asks the linked image a two-sided question derived from
+  `git diff`: the classes this release **adds** must appear, and the class it **deletes** must not.
+  Validated against Android and iOS images known to link the patched SDK, and against a jar, an `.aab`
+  and a bad ref, each of which refuses rather than passing. **The failing side is not yet exercised** —
+  no stock-linked image existed to run it against, and the script says so in its own header.
+  - **It replaces a check that was wrong.** Grepping an image for the `EmbraceCssPatch` marker string
+    read `0` on a **perfectly good** iOS build. The marker is compiled into the SDK but is only
+    *reachable* when application code references it, which only the diagnostic tree does, via
+    `Class.forName` in `BuildIdentity`; a clean build correctly dead-strips it. So the marker witnesses
+    a build only when diagnostic logging is present — exactly when proof is least needed. Added and
+    deleted classes need no cooperation from application code.
+  - Two bugs caught by testing it before trusting it, both worth recording. Requiring *every* added
+    class to be present **failed the known-good build**, because `native-image` retains a class-name
+    string only when something needs one (`CssUtil` is linked but never named); the rule is now *at
+    least one* added class present, with the deleted-class side kept strict. And a failed `git` call
+    produced an empty class list that was reported as "no structural witness" — a clean pass on a check
+    that never ran, the same fault gate 3 below was fixed for.
 - **New `embrace/tools/check-base.sh`** answers the question the tooling could not: *is this stock SDK a
   valid base to patch at all?* It compares every source file in an SDK's `src.zip` against the blob git
   holds at the base tag, and fails only if something differing is **also** touched by `embrace/release`.

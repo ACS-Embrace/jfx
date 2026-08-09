@@ -96,8 +96,31 @@ adb shell am force-stop za.co.embrace.desktop
 adb shell am start -n za.co.embrace.desktop/com.gluonhq.helloandroid.MainActivity
 ```
 
-Confirm the log's `csspatch=` matches the build you meant to test, then **ask the user to drive the flow
-and take a screenshot**:
+### First, prove the patched code reached the image — it costs seconds and saves device time
+
+`verify-sdk.sh` says the SDK on disk is correctly patched. It does **not** say the build used it: an SDK
+can be correct and still lose to a stale unpack directory, a second SDK at another version, or a
+classpath surprise, and the build log will not necessarily say so.
+
+```sh
+# Android
+embrace/tools/verify-image.sh ~/EmbraceAPKBuilding/target/gluonfx/aarch64-android/libEmbrace1.2.20.so
+# iOS — the binary INSIDE the .app bundle, not the bundle or the .ipa
+embrace/tools/verify-image.sh ~/EmbraceAPKBuilding/target/gluonfx/arm64-ios/Embrace1.2.20.app/Embrace1.2.20
+```
+
+It asks the image a two-sided question derived from git: classes this release **adds** must appear, and
+the class it **deletes** must not. Both lists come from `git diff`, never a hand-maintained list.
+
+**Do not substitute a marker-string grep for this.** That was tried first and it read `0` on a
+**perfectly good** iOS build, which briefly looked like a failed link. `EmbraceCssPatch` is only
+*reachable* when application code references it — which only the diagnostic tree does, via
+`Class.forName` in `BuildIdentity`. A clean build correctly dead-strips it. **So `csspatch=` proves a
+build is ours only when diagnostic logging is present, which is exactly when you least need proof.**
+
+Confirm the log's `csspatch=` matches the build you meant to test **if you are on the diagnostic tree**
+(on a clean tree there is no such line, and its absence means nothing). Then **ask the user to drive the
+flow and take a screenshot**:
 
 ```sh
 adb exec-out screencap -p > verify.png
