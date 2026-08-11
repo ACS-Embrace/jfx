@@ -190,6 +190,9 @@ public class Scene implements EventTarget {
     static long embQ_cNodes0, embQ_cClean0, embQ_cReapply0, embQ_cReapplyNs0,
                 embQ_cApply0, embQ_cApplyNs0;
     static long embQ_cMatch0, embQ_cMatchNs0;
+    // EMBRACE getTransitionStates bracket, measurement only. Splits the MATCH figure into real
+    // selector matching versus the ancestor walks inside CssStyleHelper.getTransitionStates.
+    static long embQ_tCalls0, embQ_tNs0, embQ_tDepth0, embQ_tAnc0;
     // taken at the END of doCSSPass, so CSS work inside the bracket can be told apart from
     // CSS work driven by the layout pass
     static long embQ_cMatchNsAtCss, embQ_cApplyNsAtCss, embQ_cMatchAtCss, embQ_cApplyAtCss;
@@ -303,6 +306,19 @@ public class Scene implements EventTarget {
                 + " || pctOfPULSE: match=" + (t > 0 ? (dMaNs * 100L / t) : 0) + "%"
                 + " apply=" + (t > 0 ? (dApNs * 100L / t) : 0) + "%"
                 + " || cssBracket=" + (embQ_cssT / 1000000L) + "ms of pulse=" + (t / 1000000L) + "ms");
+        // EMBRACE: how much of MATCH above is actually getTransitionStates' ancestor walks.
+        final long dTc = CssStyleHelper.embT_calls - embQ_tCalls0;
+        final long dTns = CssStyleHelper.embT_ns - embQ_tNs0;
+        final long dTd = CssStyleHelper.embT_depth - embQ_tDepth0;
+        final long dTa = CssStyleHelper.embT_styledAncestors - embQ_tAnc0;
+        System.err.println("   TRANSITIONSTATES(thisPulse) calls=" + dTc
+                + "/" + (dTns / 1000000L) + "ms"
+                + (dTc > 0 ? (" (" + (dTns / Math.max(1L, dTc) / 1000L) + "us each)") : "")
+                + " avgDepth=" + (dTc > 0 ? (dTd / dTc) : 0)
+                + " walkedAncestors=" + dTd
+                + " styledAncestors=" + dTa
+                + " || shareOfMATCH=" + (dMaNs > 0 ? (dTns * 100L / dMaNs) : 0) + "%"
+                + " shareOfPULSE=" + (t > 0 ? (dTns * 100L / t) : 0) + "%");
         System.err.println("   LAYOUT_BY_CLASS(thisPulse) " + Parent.embLayTop(7));
         System.err.println("   LAYOUT_SUMMARY(thisPulse)  " + Parent.embLaySummary());
         final long dGetCell = javafx.scene.control.skin.VirtualFlow.embV_getCell - embQ_vGetCell0;
@@ -2779,6 +2795,8 @@ public class Scene implements EventTarget {
             embQ_cReapply0 = Node.embC_reapply; embQ_cReapplyNs0 = Node.embC_reapplyNs;
             embQ_cApply0 = Node.embC_apply; embQ_cApplyNs0 = Node.embC_applyNs;
             embQ_cMatch0 = Node.embC_match; embQ_cMatchNs0 = Node.embC_matchNs;
+            embQ_tCalls0 = CssStyleHelper.embT_calls; embQ_tNs0 = CssStyleHelper.embT_ns;
+            embQ_tDepth0 = CssStyleHelper.embT_depth; embQ_tAnc0 = CssStyleHelper.embT_styledAncestors;
             Parent.embLayReset();
             embQ_vGetCell0 = javafx.scene.control.skin.VirtualFlow.embV_getCell;
             embQ_vGetCellNs0 = javafx.scene.control.skin.VirtualFlow.embV_getCellNs;

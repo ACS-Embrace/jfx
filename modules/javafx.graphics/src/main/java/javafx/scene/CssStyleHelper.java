@@ -530,11 +530,29 @@ final class CssStyleHelper {
      * pseudo-class state, the fact that the the node in this pseudo-class state
      * matched foo:blah bar { } is lost.
      */
-    // TODO: this should work on Styleable, not Node
+    // ===== EMBRACE getTransitionStates BRACKET ===================================
+    // MEASUREMENT ONLY, never ship. Closes the ambiguity in the 2026-08-11 baseline: the
+    // profiler's MATCH counter brackets createStyleHelper, and THIS method runs inside that
+    // path, so the 4,914 ms of "selector matching" on the table load could be either real
+    // matching or these ancestor walks. All three call sites (:634, :792, :1730) route through
+    // the wrapper. embT_depth accumulates walked depth so the walk cost is sized, not guessed.
+    public static long embT_calls, embT_ns, embT_depth, embT_nullCache, embT_styledAncestors;
+
     private Set<PseudoClass>[] getTransitionStates(final Node node) {
+        embT_calls++;
+        final long embT0 = System.nanoTime();
+        try {
+            return embGetTransitionStates(node);
+        } finally {
+            embT_ns += System.nanoTime() - embT0;
+        }
+    }
+
+    // TODO: this should work on Styleable, not Node
+    private Set<PseudoClass>[] embGetTransitionStates(final Node node) {
 
         // if cacheContainer is null, then CSS just doesn't apply to this node
-        if (cacheContainer == null) return null;
+        if (cacheContainer == null) { embT_nullCache++; return null; }
 
         int depth = 0;
         Node parent = node;
@@ -542,6 +560,7 @@ final class CssStyleHelper {
             depth += 1;
             parent = parent.getParent();
         }
+        embT_depth += depth;
 
         //
         // StyleHelper#triggerStates is the set of pseudo-classes that appear
@@ -568,6 +587,7 @@ final class CssStyleHelper {
 
         while (parent != null) { // This loop traverses through all ancestors till root
             if (parent.styleHelper != null) {
+                embT_styledAncestors++;   // EMBRACE: one PseudoClassState + addAll + retainAll each
                 PseudoClassState pseudoClassState = new PseudoClassState();
 
                 pseudoClassState.addAll(parent.pseudoClassStates);
