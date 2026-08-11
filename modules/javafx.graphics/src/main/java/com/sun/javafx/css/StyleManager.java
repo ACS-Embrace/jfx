@@ -2164,6 +2164,60 @@ final public class StyleManager {
     /**
      * Creates and caches maps of styles, reusing them as often as practical.
      */
+    // ===== EMBRACE MATCH-BY-TYPE AGGREGATE ========================================
+    // MEASUREMENT ONLY. Slot: {ns, calls, candidates}. Keyed on Node.getTypeSelector(), i.e.
+    // the node's class name, so any node type in any table reports under its own key and no
+    // table layout is assumed. Follows the Parent.embLayByClass pattern: reset at pulse start,
+    // formatted at pulse end.
+    public static final java.util.HashMap<String, long[]> embMatchByType = new java.util.HashMap<>();
+
+    static void embRecordMatch(Node node, long ns, int candidates) {
+        String k;
+        try {
+            k = node.getTypeSelector();
+        } catch (Throwable t) {
+            k = "?";
+        }
+        long[] slot = embMatchByType.get(k);
+        if (slot == null) {
+            slot = new long[3];
+            embMatchByType.put(k, slot);
+        }
+        slot[0] += ns;
+        slot[1] += 1;
+        slot[2] += candidates;
+    }
+
+    public static void embMatchReset() {
+        embMatchByType.clear();
+    }
+
+    // "Type=12ms/740n/791c avg=1c" - time, node count, total candidates, candidates per node.
+    // Sorted by time, because that is what a fix has to move.
+    public static String embMatchTop(int top) {
+        final java.util.List<java.util.Map.Entry<String, long[]>> es =
+                new java.util.ArrayList<>(embMatchByType.entrySet());
+        es.sort((a, b) -> Long.compare(b.getValue()[0], a.getValue()[0]));
+        final StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < es.size() && i < top; i++) {
+            final java.util.Map.Entry<String, long[]> e = es.get(i);
+            final long[] v = e.getValue();
+            if (i > 0) sb.append(' ');
+            sb.append(e.getKey()).append('=').append(v[0] / 1000000L).append("ms/")
+              .append(v[1]).append("n/").append(v[2]).append("c avg=")
+              .append(v[1] > 0 ? (v[2] / v[1]) : 0).append('c');
+        }
+        return sb.toString();
+    }
+
+    public static String embMatchSummary() {
+        long ns = 0, calls = 0, cand = 0;
+        for (long[] v : embMatchByType.values()) { ns += v[0]; calls += v[1]; cand += v[2]; }
+        return "types=" + embMatchByType.size() + " nodes=" + calls
+             + " candidates=" + cand + " (avg=" + (calls > 0 ? (cand / calls) : 0) + "/node)"
+             + " ns=" + (ns / 1000000L) + "ms";
+    }
+
     private static class Cache {
 
         private static class Key {
@@ -2221,7 +2275,30 @@ final public class StyleManager {
             this.cache = new HashMap<>();
         }
 
+        // ===== EMBRACE MATCH-BY-TYPE BRACKET ======================================
+        // MEASUREMENT ONLY, never ship. Answers "what does each KIND of node pay to be
+        // matched?", which is the number the table-load target turns on.
+        //
+        // Keyed on the node's OWN type selector, deliberately not on any known table's node
+        // chain: tables in this application are built differently from one another, so a
+        // hardcoded chain would silently mis-report any table that does not use it.
+        //
+        // Why candidate count is the right datum: the candidate list (this.selectors) is cached
+        // per (className, id, styleClasses), so the partitioning lookup is NOT per node. But the
+        // applies() loop below runs over that whole list for EVERY node, so candidate-set size
+        // is paid per node. A style class with a large bucket therefore costs every node wearing
+        // it, which is exactly what the CSS-grep proxy was reaching for.
         private StyleMap getStyleMap(CacheContainer cacheContainer, Node node, Set<PseudoClass>[] triggerStates, boolean hasInlineStyle) {
+            final long embT0 = System.nanoTime();
+            final int embCand = (selectors == null) ? 0 : selectors.size();
+            try {
+                return embGetStyleMap(cacheContainer, node, triggerStates, hasInlineStyle);
+            } finally {
+                embRecordMatch(node, System.nanoTime() - embT0, embCand);
+            }
+        }
+
+        private StyleMap embGetStyleMap(CacheContainer cacheContainer, Node node, Set<PseudoClass>[] triggerStates, boolean hasInlineStyle) {
 
             if ((selectors == null || selectors.isEmpty()) && !hasInlineStyle) {
                 return StyleMap.EMPTY_MAP;

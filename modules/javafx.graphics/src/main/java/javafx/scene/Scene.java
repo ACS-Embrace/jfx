@@ -319,6 +319,11 @@ public class Scene implements EventTarget {
                 + " styledAncestors=" + dTa
                 + " || shareOfMATCH=" + (dMaNs > 0 ? (dTns * 100L / dMaNs) : 0) + "%"
                 + " shareOfPULSE=" + (t > 0 ? (dTns * 100L / t) : 0) + "%");
+        // EMBRACE: what each KIND of node pays to be matched. ms/nodes/candidates per type.
+        System.err.println("   MATCH_BY_TYPE(thisPulse) "
+                + com.sun.javafx.css.StyleManager.embMatchTop(10));
+        System.err.println("   MATCH_SUMMARY(thisPulse) "
+                + com.sun.javafx.css.StyleManager.embMatchSummary());
         System.err.println("   LAYOUT_BY_CLASS(thisPulse) " + Parent.embLayTop(7));
         System.err.println("   LAYOUT_SUMMARY(thisPulse)  " + Parent.embLaySummary());
         final long dGetCell = javafx.scene.control.skin.VirtualFlow.embV_getCell - embQ_vGetCell0;
@@ -2798,6 +2803,7 @@ public class Scene implements EventTarget {
             embQ_tCalls0 = CssStyleHelper.embT_calls; embQ_tNs0 = CssStyleHelper.embT_ns;
             embQ_tDepth0 = CssStyleHelper.embT_depth; embQ_tAnc0 = CssStyleHelper.embT_styledAncestors;
             Parent.embLayReset();
+            com.sun.javafx.css.StyleManager.embMatchReset();
             embQ_vGetCell0 = javafx.scene.control.skin.VirtualFlow.embV_getCell;
             embQ_vGetCellNs0 = javafx.scene.control.skin.VirtualFlow.embV_getCellNs;
             embQ_vSetIdx0 = javafx.scene.control.skin.VirtualFlow.embV_setIdx;
