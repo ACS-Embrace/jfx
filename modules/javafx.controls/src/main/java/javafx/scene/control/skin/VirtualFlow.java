@@ -84,6 +84,55 @@ import java.util.List;
  */
 public class VirtualFlow<T extends IndexedCell> extends Region {
 
+    // ===== EMBRACE VIRTUALFLOW INSTRUMENT ========================================
+    // Measured: layoutChildren ~4.9 s for 74 realized cells (~66 ms each), and that is
+    // 99.4% of RefreshableVirtualFlow's cost, which is 79% of all layout, which is 99% of
+    // the worst pulse. This finds what inside VirtualFlow spends it.
+    // Critical suspects: getCellLength(int) and getOrCreateCellSize() REALIZE A CELL just to
+    // measure it whenever getFixedCellSize() <= 0. The app sets a fixed cell size but
+    // ColumnSpanningTreeTable notes it "messes with this during layout", so the flag state is
+    // reported on every slow pass.
+    public static long embV_getCell, embV_getCellNs, embV_setIdx, embV_setIdxNs,
+                embV_size, embV_sizeNs, embV_sizeRealize, embV_recalc, embV_recalcNs,
+                embV_resize, embV_resizeNs, embV_pos, embV_posNs,
+                embV_pile, embV_pileNs, embV_release, embV_releaseNs,
+                embV_lc, embV_slow;
+
+    public static int embVCellCount = -1, embVCells = -1, embVPile = -1;
+    public static boolean embVFixed = false;
+    public static double embVFixedSize = -1;
+
+    private void embVSnapshotState() {
+        embVCellCount = getCellCount();
+        embVCells = cells.size();
+        embVPile = pile.size();
+        embVFixed = fixedCellSizeEnabled;
+        embVFixedSize = getFixedCellSize();
+    }
+
+    private void embVReport(long totalNs) {
+        embVSnapshotState();
+        embV_slow++;
+        System.err.println("EMBRACE_VF #" + embV_slow + " layoutChildren=" + (totalNs / 1000000L) + "ms"
+                + " || fixedEnabled=" + fixedCellSizeEnabled
+                + " fixedSize=" + getFixedCellSize()
+                + " cellCount=" + getCellCount()
+                + " cells=" + cells.size()
+                + " pileSize=" + pile.size()
+                + " || getCell=" + embV_getCell + "/" + (embV_getCellNs / 1000000L) + "ms"
+                + " setCellIndex=" + embV_setIdx + "/" + (embV_setIdxNs / 1000000L) + "ms"
+                + " getOrCreateCellSize=" + embV_size + "/" + (embV_sizeNs / 1000000L) + "ms"
+                + " (REALIZED=" + embV_sizeRealize + ")"
+                + " recalcEstSize=" + embV_recalc + "/" + (embV_recalcNs / 1000000L) + "ms"
+                + " resizeCell=" + embV_resize + "/" + (embV_resizeNs / 1000000L) + "ms"
+                + " positionCell=" + embV_pos + "/" + (embV_posNs / 1000000L) + "ms"
+                + " addAllToPile=" + embV_pile + "/" + (embV_pileNs / 1000000L) + "ms"
+                + " releaseCell=" + embV_release + "/" + (embV_releaseNs / 1000000L) + "ms");
+        System.err.flush();
+    }
+    // ===== END EMBRACE VIRTUALFLOW INSTRUMENT ====================================
+
+
     /* *************************************************************************
      *                                                                         *
      * Static fields                                                           *
@@ -1050,6 +1099,17 @@ public class VirtualFlow<T extends IndexedCell> extends Region {
 
     /** {@inheritDoc} */
     @Override protected void layoutChildren() {
+        final long embLC0 = System.nanoTime();
+        try {
+            embLayoutChildrenImpl();
+        } finally {
+            final long dt = System.nanoTime() - embLC0;
+            embV_lc++;
+            if (dt > 100L * 1000000L) embVReport(dt);
+        }
+    }
+
+    private void embLayoutChildrenImpl() {
         // when we enter this method, the absoluteOffset and position are
         // already determined. In case this method invokes other methods
         // that may change either absoluteOffset or position, it is the
@@ -1400,6 +1460,16 @@ public class VirtualFlow<T extends IndexedCell> extends Region {
      * appropriately.
      */
     protected void addAllToPile() {
+        embV_pile++;
+        final long w0 = System.nanoTime();
+        try {
+            embAddAllToPileImpl();
+        } finally {
+            embV_pileNs += System.nanoTime() - w0;
+        }
+    }
+
+    private void embAddAllToPileImpl() {
         for (int i = 0, max = cells.size(); i < max; i++) {
             addToPile(cells.removeFirst());
         }
@@ -1741,6 +1811,16 @@ public class VirtualFlow<T extends IndexedCell> extends Region {
      * @return the cell
      */
     public T getCell(int index) {
+        embV_getCell++;
+        final long w0 = System.nanoTime();
+        try {
+            return embGetCellImpl(index);
+        } finally {
+            embV_getCellNs += System.nanoTime() - w0;
+        }
+    }
+
+    private T embGetCellImpl(int index) {
         // If there are cells, then we will attempt to get an existing cell
         if (! cells.isEmpty()) {
             // First check the cells that have already been created and are
@@ -1800,6 +1880,16 @@ public class VirtualFlow<T extends IndexedCell> extends Region {
      * @param index The new index for the cell.
      */
     protected void setCellIndex(T cell, int index) {
+        embV_setIdx++;
+        final long w0 = System.nanoTime();
+        try {
+            embSetCellIndexImpl(cell, index);
+        } finally {
+            embV_setIdxNs += System.nanoTime() - w0;
+        }
+    }
+
+    private void embSetCellIndexImpl(T cell, int index) {
         assert cell != null;
 
         cell.updateIndex(index);
@@ -1965,6 +2055,16 @@ public class VirtualFlow<T extends IndexedCell> extends Region {
     }
 
     private void positionCell(T cell, double position) {
+        embV_pos++;
+        final long w0 = System.nanoTime();
+        try {
+            embPositionCellImpl(cell, position);
+        } finally {
+            embV_posNs += System.nanoTime() - w0;
+        }
+    }
+
+    private void embPositionCellImpl(T cell, double position) {
         updateCellSize(cell);
         if (isVertical()) {
             cell.setLayoutX(0);
@@ -1985,6 +2085,16 @@ public class VirtualFlow<T extends IndexedCell> extends Region {
      * @since 12
      */
     protected void resizeCell(T cell) {
+        embV_resize++;
+        final long w0 = System.nanoTime();
+        try {
+            embResizeCellImpl(cell);
+        } finally {
+            embV_resizeNs += System.nanoTime() - w0;
+        }
+    }
+
+    private void embResizeCellImpl(T cell) {
         if (cell == null) return;
 
         if (isVertical()) {
@@ -2723,6 +2833,16 @@ public class VirtualFlow<T extends IndexedCell> extends Region {
      * After using the accum cell, it needs to be released!
      */
     private void releaseCell(T cell) {
+        embV_release++;
+        final long w0 = System.nanoTime();
+        try {
+            embReleaseCellImpl(cell);
+        } finally {
+            embV_releaseNs += System.nanoTime() - w0;
+        }
+    }
+
+    private void embReleaseCellImpl(T cell) {
         if (accumCell != null && cell == accumCell) {
             accumCell.setVisible(false);
             accumCell.updateIndex(-1);
@@ -3021,6 +3141,17 @@ public class VirtualFlow<T extends IndexedCell> extends Region {
     }
 
     private double getOrCreateCellSize (int idx, boolean create) {
+        embV_size++;
+        if (create && getFixedCellSize() <= 0) embV_sizeRealize++;
+        final long w0 = System.nanoTime();
+        try {
+            return embGetOrCreateCellSizeImpl(idx, create);
+        } finally {
+            embV_sizeNs += System.nanoTime() - w0;
+        }
+    }
+
+    private double embGetOrCreateCellSizeImpl(int idx, boolean create) {
         if (idx < 0) return -1;
         // is the current cache long enough to contain idx?
         if (itemSizeCache.size() > idx) {
@@ -3115,6 +3246,16 @@ public class VirtualFlow<T extends IndexedCell> extends Region {
      * be the same as the old index. If the oldIndex is -1, there is no guarantee about the new index.
      */
     private void recalculateAndImproveEstimatedSize(int improve, int oldIndex, double oldOffset) {
+        embV_recalc++;
+        final long w0 = System.nanoTime();
+        try {
+            embRecalcImpl(improve, oldIndex, oldOffset);
+        } finally {
+            embV_recalcNs += System.nanoTime() - w0;
+        }
+    }
+
+    private void embRecalcImpl(int improve, int oldIndex, double oldOffset) {
         if (recalculating) return;
         recalculating = true;
         try {
