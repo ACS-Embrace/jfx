@@ -456,6 +456,11 @@ IOS.media.x86_64.linker = linker
 IOS.media.x86_64.linkFlags = ["-arch_only", archX86_64, "-syslibroot", sdkPath(iPhoneSim), linkFlags].flatten()
 IOS.media.x86_64.lib = "jfxmedia_${archX86_64}"
 
+project(":graphics") {
+    // the Unsafe-backed Marlin OffHeapArray draws the "internal proprietary API" warning
+    project.ext.disableJavacWerror = true
+}
+
 project(":web") {
     apply plugin: 'java'
 
