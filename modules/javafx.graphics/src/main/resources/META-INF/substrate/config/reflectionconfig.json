@@ -1770,6 +1770,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -1780,6 +1788,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -1794,6 +1810,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -1804,6 +1828,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -1818,6 +1850,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -1828,6 +1868,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -1842,6 +1890,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -1852,6 +1908,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -1866,6 +1930,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -1876,6 +1948,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -1890,6 +1970,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -1900,6 +1988,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -1914,6 +2010,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -1924,6 +2028,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -1938,6 +2050,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -1948,6 +2068,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -1962,6 +2090,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -1972,6 +2108,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -1986,6 +2130,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -1996,6 +2148,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2010,6 +2170,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2020,6 +2188,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2034,6 +2210,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2044,6 +2228,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2058,6 +2250,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2068,6 +2268,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2082,6 +2290,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2092,6 +2308,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2106,6 +2330,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2116,6 +2348,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2130,6 +2370,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2140,6 +2388,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2154,6 +2410,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2164,6 +2428,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2178,6 +2450,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2188,6 +2468,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2202,6 +2490,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2212,6 +2508,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2226,6 +2530,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2236,6 +2548,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2250,6 +2570,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2260,6 +2588,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2274,6 +2610,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2284,6 +2628,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2298,6 +2650,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2308,6 +2668,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2322,6 +2690,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2332,6 +2708,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2346,6 +2730,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2356,6 +2748,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2370,6 +2770,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2380,6 +2788,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2394,6 +2810,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2404,6 +2828,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2418,6 +2850,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2428,6 +2868,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2442,6 +2890,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2452,6 +2908,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2466,6 +2930,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2476,6 +2948,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2490,6 +2970,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2500,6 +2988,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2514,6 +3010,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2524,6 +3028,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2538,6 +3050,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2548,6 +3068,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2562,6 +3090,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2572,6 +3108,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2586,6 +3130,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2596,6 +3148,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2610,6 +3170,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2620,6 +3188,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2634,6 +3210,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2644,6 +3228,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2658,6 +3250,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2668,6 +3268,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2682,6 +3290,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2692,6 +3308,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2706,6 +3330,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2716,6 +3348,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2730,6 +3370,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2740,6 +3388,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2754,6 +3410,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2764,6 +3428,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2778,6 +3450,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2788,6 +3468,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2802,6 +3490,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2812,6 +3508,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2826,6 +3530,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2836,6 +3548,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2850,6 +3570,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2860,6 +3588,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2874,6 +3610,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2884,6 +3628,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2898,6 +3650,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2908,6 +3668,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2922,6 +3690,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2932,6 +3708,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2946,6 +3730,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2956,6 +3748,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2970,6 +3770,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -2980,6 +3788,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -2994,6 +3810,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -3004,6 +3828,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -3018,6 +3850,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -3028,6 +3868,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -3042,6 +3890,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -3052,6 +3908,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -3066,6 +3930,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -3078,6 +3950,14 @@
           "com.sun.prism.ps.ShaderFactory",
           "java.io.InputStream"
         ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
       }
     ]
   },
@@ -3088,6 +3968,14 @@
         "name": "loadShader",
         "parameterTypes": [
           "com.sun.prism.ps.ShaderFactory",
+          "java.io.InputStream"
+        ]
+      },
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
           "java.io.InputStream"
         ]
       }
@@ -3333,5 +4221,1318 @@
   },
   {
     "name": "jfx.incubator.scene.control.richtext.skin.RichTextAreaSkin"
+  },
+  {
+    "name": "com.sun.prism.shader.AlphaOne_Color_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.AlphaOne_ImagePattern_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.AlphaOne_LinearGradient_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.AlphaOne_RadialGradient_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.AlphaTextureDifference_ImagePattern_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.AlphaTextureDifference_LinearGradient_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.AlphaTextureDifference_RadialGradient_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.AlphaTexture_ImagePattern_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.AlphaTexture_LinearGradient_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.AlphaTexture_RadialGradient_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawCircle_Color_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawCircle_ImagePattern_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawCircle_LinearGradient_PAD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawCircle_LinearGradient_REFLECT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawCircle_LinearGradient_REPEAT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawCircle_RadialGradient_PAD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawCircle_RadialGradient_REFLECT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawCircle_RadialGradient_REPEAT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawEllipse_Color_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawEllipse_ImagePattern_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawEllipse_LinearGradient_PAD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawEllipse_LinearGradient_REFLECT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawEllipse_LinearGradient_REPEAT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawEllipse_RadialGradient_PAD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawEllipse_RadialGradient_REFLECT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawEllipse_RadialGradient_REPEAT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawPgram_ImagePattern_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawPgram_LinearGradient_PAD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawPgram_LinearGradient_REFLECT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawPgram_LinearGradient_REPEAT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawPgram_RadialGradient_PAD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawPgram_RadialGradient_REFLECT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawPgram_RadialGradient_REPEAT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawRoundRect_Color_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawRoundRect_ImagePattern_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawRoundRect_LinearGradient_PAD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawRoundRect_LinearGradient_REFLECT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawRoundRect_LinearGradient_REPEAT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawRoundRect_RadialGradient_PAD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawRoundRect_RadialGradient_REFLECT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawRoundRect_RadialGradient_REPEAT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawSemiRoundRect_Color_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawSemiRoundRect_ImagePattern_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawSemiRoundRect_LinearGradient_PAD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawSemiRoundRect_LinearGradient_REFLECT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawSemiRoundRect_LinearGradient_REPEAT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawSemiRoundRect_RadialGradient_PAD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawSemiRoundRect_RadialGradient_REFLECT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.DrawSemiRoundRect_RadialGradient_REPEAT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillCircle_Color_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillCircle_ImagePattern_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillCircle_LinearGradient_PAD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillCircle_LinearGradient_REFLECT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillCircle_LinearGradient_REPEAT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillCircle_RadialGradient_PAD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillCircle_RadialGradient_REFLECT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillCircle_RadialGradient_REPEAT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillEllipse_Color_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillEllipse_ImagePattern_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillEllipse_LinearGradient_PAD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillEllipse_LinearGradient_REFLECT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillEllipse_LinearGradient_REPEAT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillEllipse_RadialGradient_PAD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillEllipse_RadialGradient_REFLECT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillEllipse_RadialGradient_REPEAT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillPgram_ImagePattern_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillPgram_LinearGradient_PAD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillPgram_LinearGradient_REFLECT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillPgram_LinearGradient_REPEAT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillPgram_RadialGradient_PAD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillPgram_RadialGradient_REFLECT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillPgram_RadialGradient_REPEAT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillRoundRect_Color_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillRoundRect_ImagePattern_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillRoundRect_LinearGradient_PAD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillRoundRect_LinearGradient_REFLECT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillRoundRect_LinearGradient_REPEAT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillRoundRect_RadialGradient_PAD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillRoundRect_RadialGradient_REFLECT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.FillRoundRect_RadialGradient_REPEAT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.Mask_TextureRGB_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.Mask_TextureSuper_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.Solid_Color_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.Solid_ImagePattern_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.Solid_LinearGradient_PAD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.Solid_LinearGradient_REFLECT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.Solid_LinearGradient_REPEAT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.Solid_RadialGradient_PAD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.Solid_RadialGradient_REFLECT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.Solid_RadialGradient_REPEAT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.Solid_TextureFirstPassLCD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.Solid_TextureRGB_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.Solid_TextureSecondPassLCD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.Solid_TextureYV12_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.Texture_ImagePattern_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.Texture_LinearGradient_PAD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.Texture_LinearGradient_REFLECT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.Texture_LinearGradient_REPEAT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.Texture_RadialGradient_PAD_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.Texture_RadialGradient_REFLECT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.sun.prism.shader.Texture_RadialGradient_REPEAT_AlphaTest_Loader",
+    "methods": [
+      {
+        "name": "loadShader",
+        "parameterTypes": [
+          "com.sun.prism.ps.ShaderFactory",
+          "java.lang.String",
+          "java.io.InputStream"
+        ]
+      }
+    ]
   }
 ]

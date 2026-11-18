@@ -102,6 +102,8 @@ project(":web") {
 }
 
 project(":graphics") {
+    // the Unsafe-backed Marlin OffHeapArray draws the "internal proprietary API" warning
+    project.ext.disableJavacWerror = true
 
     apply plugin: 'java'
 
