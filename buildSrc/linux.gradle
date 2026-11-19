@@ -62,7 +62,6 @@ def cppFlags = [
 def cFlags = [cppFlags, "-Werror=implicit-function-declaration"].flatten()
 
 def ccFlagsGTK3 = cppFlags
-//ccFlags.addAll(["-Wnon-virtual-dtor", "-Woverloaded-virtual", "-std=c++0x"])
 def dynamicLinkFlags = ["-static-libgcc", "-static-libstdc++", "-shared", commonFlags,
                  "-z", "relro",
                  "-Wl,--gc-sections"].flatten()
@@ -83,6 +82,8 @@ if (hasProperty('toolchainDir')) {
 }
 
 def gtk3CCFlags = [ "-Wno-deprecated-declarations" ];
+def monocleCCFlags = [cFlags, "-I${project.projectDir}/modules/javafx.graphics/src/main/native-glass/monocle" ];
+def monocleprismCCFlags = [cFlags, "-DIS_EGL", "-I${project.projectDir}/modules/javafx.graphics/src/main/native-prism-es2" ];
 def gtk3LinkFlags = [ ];
 
 setupTools("linux_gtk3",
@@ -187,6 +188,9 @@ LINUX.stripArgs = [ "-x" ]
 
 LINUX.glass = [:]
 LINUX.glass.variants = ["glass", "glassgtk3"]
+if (IS_INCLUDE_MONOCLE) {
+    LINUX.glass.variants = ["glass", "glassgtk3", "monocle"]
+}
 
 FileTree ft_gtk_launcher = fileTree("${project(":graphics").projectDir}/src/main/native-glass/gtk/") {
     include("**/launcher.c")
@@ -194,6 +198,13 @@ FileTree ft_gtk_launcher = fileTree("${project(":graphics").projectDir}/src/main
 
 FileTree ft_gtk = fileTree("${project(":graphics").projectDir}/src/main/native-glass/gtk/") {
     exclude("**/launcher.c")
+}
+
+FileTree ft_monocle = fileTree("${project(":graphics").projectDir}/src/main/native-glass/monocle/") {
+    include("*.c")
+    include("egl/*.c")
+    include("util/C.c")
+    include("linux/*.c")
 }
 
 LINUX.glass.glass = [:]
@@ -213,6 +224,16 @@ LINUX.glass.glassgtk3.ccFlags = IS_STATIC_BUILD ?
 LINUX.glass.glassgtk3.linker = linker
 LINUX.glass.glassgtk3.linkFlags = IS_STATIC_BUILD ? linkFlags : [linkFlags, gtk3LinkFlags].flatten()
 LINUX.glass.glassgtk3.lib = "glassgtk3"
+
+LINUX.glass.monocle = [:]
+LINUX.glass.monocle.nativeSource =  ft_monocle.getFiles()
+LINUX.glass.monocle.compiler = compiler
+LINUX.glass.monocle.ccFlags = IS_STATIC_BUILD ?
+        ["-fno-threadsafe-statics", monocleCCFlags].flatten() :
+        [monocleCCFlags, "-Werror"].flatten()
+LINUX.glass.monocle.linker = linker
+LINUX.glass.monocle.linkFlags = IS_STATIC_BUILD ? linkFlags : [linkFlags, gtk3LinkFlags].flatten()
+LINUX.glass.monocle.lib = "glass_monocle"
 
 LINUX.decora = [:]
 LINUX.decora.compiler = compiler
@@ -248,6 +269,9 @@ LINUX.iio.linkFlags = [linkFlags].flatten()
 LINUX.iio.lib = "javafx_iio"
 
 LINUX.prismES2 = [:]
+if (IS_INCLUDE_MONOCLE) {
+    LINUX.prismES2.variants = ["monocle"]
+}
 LINUX.prismES2.nativeSource = [
     file("${project("graphics").projectDir}/src/main/native-prism-es2"),
     file("${project("graphics").projectDir}/src/main/native-prism-es2/GL"),
@@ -258,6 +282,18 @@ LINUX.prismES2.ccFlags = ["-DLINUX", cFlags].flatten()
 LINUX.prismES2.linker = linker
 LINUX.prismES2.linkFlags =IS_STATIC_BUILD ? linkFlags : [linkFlags, "-lX11", "-lXxf86vm", "-lGL"].flatten()
 LINUX.prismES2.lib = "prism_es2"
+
+LINUX.prismES2.monocle= [:]
+LINUX.prismES2.monocle.nativeSource = [
+        file("${project("graphics").projectDir}/src/main/native-prism-es2"),
+        file("${project("graphics").projectDir}/src/main/native-prism-es2/GL"),
+        file("${project("graphics").projectDir}/src/main/native-prism-es2/monocle")
+]
+LINUX.prismES2.monocle.compiler = compiler
+LINUX.prismES2.monocle.ccFlags = [monocleCCFlags, "-DIS_EGLFB", "-DLINUX"].flatten()
+LINUX.prismES2.monocle.linker = linker
+LINUX.prismES2.monocle.linkFlags = IS_STATIC_BUILD ? [linkFlags].flatten() : [linkFlags, "-lEGL", "-lGLESv2"].flatten()
+LINUX.prismES2.monocle.lib = "prism_es2_monocle"
 
 def closedDir = file("$projectDir/../rt-closed")
 LINUX.font = [:]
@@ -287,6 +323,7 @@ LINUX.fontPango.lib = "javafx_font_pango"
 LINUX.media = [:]
 LINUX.media.compiler = compiler
 LINUX.media.linker = linker
+LINUX.media.linkFlags = ""
 LINUX.media.ar = "${toolchainDir}ar"
 
 LINUX.webkit = [:]

@@ -458,14 +458,18 @@ ext.IS_COMPILE_PARFAIT = Boolean.parseBoolean(COMPILE_PARFAIT)
 defineProperty("STATIC_BUILD", "false")
 ext.IS_STATIC_BUILD = Boolean.parseBoolean(STATIC_BUILD)
 
-if (IS_STATIC_BUILD && IS_COMPILE_MEDIA) {
-    throw new GradleException("Can not have COMPILE_MEDIA when STATIC_BUILD is enabled");
-}
+defineProperty("INCLUDE_MONOCLE", "false")
+ext.IS_INCLUDE_MONOCLE = Boolean.parseBoolean(INCLUDE_MONOCLE)
 
 // By default, target architecture = host architecture, but we allow different ones.
 // On Apple Silicon, default architecture must be "arm64", because clang does not accept
 // aarch64 as -arch parameter.
 defineProperty("TARGET_ARCH", (IS_MAC && IS_AARCH64) ? "arm64" : OS_ARCH)
+
+ext.TARGET_ARCH_NAME = ARCH_NAME
+if (TARGET_ARCH == "arm32" || TARGET_ARCH == "aarch64") {
+    TARGET_ARCH_NAME = TARGET_ARCH
+}
 
 // BUILD_TOOLS_DOWNLOAD_SCRIPT specifies a path of a gradle script which downloads
 // required build tools.
@@ -1370,7 +1374,8 @@ compileTargets { t ->
     if (!targetProperties.containsKey('includeSWT')) targetProperties.includeSWT = true
     if (!targetProperties.containsKey('includeSwing')) targetProperties.includeSwing = true
     if (!targetProperties.containsKey('includeNull3d')) targetProperties.includeNull3d = true
-    if (!targetProperties.containsKey('includeMonocle')) targetProperties.includeMonocle = false
+    if (!targetProperties.containsKey('includeMonocle')) targetProperties.includeMonocle = IS_INCLUDE_MONOCLE
+
     if (!targetProperties.containsKey('includeEGL')) targetProperties.includeEGL = false
 
     if (!targetProperties.containsKey('includeGTK')) targetProperties.includeGTK = IS_LINUX
@@ -1631,7 +1636,7 @@ void addNative(Project project, String name) {
                 cleanTask.delete "$libRootDir/${t.name}"
             }
             nativeTask.dependsOn(linkTask)
-            if (IS_WINDOWS && t.name == "win" && (!IS_STATIC_BUILD || name == "glass")) {
+            if (IS_WINDOWS && t.name == "win" && !IS_STATIC_BUILD) {
                 def rcTask = project.task("rc$capitalName$capitalVariant", type: CompileResourceTask, group: "Build") {
                     description = "Compiles native sources for $name"
                     matches = ".*\\.rc"
@@ -2766,7 +2771,11 @@ project(":controls") {
         }
     }
 
-    project.ext.moduleSourcePath = defaultModuleSourcePath
+    if (!project.hasProperty('moduleSourcePath')) {
+        project.ext.moduleSourcePath = defaultModuleSourcePath
+    } else {
+        project.ext.moduleSourcePath = project.ext.moduleSourcePath + ":" + defaultModuleSourcePath
+    }
     project.ext.moduleSourcePathShim = defaultModuleSourcePathShim
 
     commonModuleSetup(project, [ 'base', 'graphics', 'controls' ])
@@ -3245,7 +3254,7 @@ project(":media") {
     compileTargets { t->
         def targetProperties = project.rootProject.ext[t.upper]
         def nativeOutputDir = file("${buildDir}/native/${t.name}")
-        def projectDir = t.name.startsWith("arm") ? "linux" : t.name
+        def projectDir = (t.name.startsWith("arm") || t.name.startsWith("linux_aarch64") )? "linux" : t.name
         def mediaProperties = targetProperties.media
         // Makefile for OSX needs to know if we're building for parfait
         def compileParfait = IS_COMPILE_PARFAIT ? "true" : "false"
@@ -3262,18 +3271,15 @@ project(":media") {
                     args("JAVA_HOME=${JDK_HOME}", "GENERATED_HEADERS_DIR=${generatedHeadersDir}",
                          "OUTPUT_DIR=${nativeOutputDir}", "BUILD_TYPE=${buildType}", "BASE_NAME=jfxmedia",
                          "COMPILE_PARFAIT=${compileParfait}",
-                         "ARCH=${ARCH_NAME}",
-                        "CC=${mediaProperties.compiler}", "LINKER=${mediaProperties.linker}")
+                         "ARCH=${TARGET_ARCH_NAME}",
+                         "CC=${mediaProperties.compiler}", "LINKER=${mediaProperties.linker}",
+                         "LINKFLAGS=${mediaProperties.linkFlags}", "STATIC=${IS_STATIC_BUILD}")
 
                     if (t.name == "win") {
                         environment(WINDOWS_NATIVE_COMPILE_ENVIRONMENT)
                         args( "RESOURCE=${nativeOutputDir}/${buildType}/${WIN.media.jfxmediaRcFile}")
                     } else {
-                        if (t.name.startsWith("arm")) {
-                            args("EXTRA_CFLAGS=${mediaProperties.extra_cflags}", "EXTRA_LDFLAGS=${mediaProperties.extra_ldflags}")
-                        } else {
-                            args("HOST_COMPILE=1")
-                        }
+                        args("HOST_COMPILE=1")
                     }
                 }
             }
@@ -3289,8 +3295,9 @@ project(":media") {
                     exec {
                         commandLine ("make", "${makeJobsFlag}", "-C", "${nativeSrcDir}/gstreamer/projects/${projectDir}/gstreamer-lite")
                         args("OUTPUT_DIR=${nativeOutputDir}", "BUILD_TYPE=${buildType}", "BASE_NAME=gstreamer-lite",
-                             "ARCH=${ARCH_NAME}", "CC=${mediaProperties.compiler}",
-                             "AR=${mediaProperties.ar}", "LINKER=${mediaProperties.linker}")
+                             "ARCH=${TARGET_ARCH_NAME}", "CC=${mediaProperties.compiler}",
+                             "AR=${mediaProperties.ar}", "LINKER=${mediaProperties.linker}",
+                             "LINKFLAGS=${mediaProperties.linkFlags}", "STATIC=${IS_STATIC_BUILD}")
 
                         if (t.name == "win") {
                             environment(WINDOWS_NATIVE_COMPILE_ENVIRONMENT)
@@ -3307,8 +3314,9 @@ project(":media") {
                     exec {
                         commandLine ("make", "${makeJobsFlag}", "-C", "${nativeSrcDir}/gstreamer/projects/${projectDir}/fxplugins")
                         args("OUTPUT_DIR=${nativeOutputDir}", "BUILD_TYPE=${buildType}", "BASE_NAME=fxplugins",
-                             "ARCH=${ARCH_NAME}",
-                             "CC=${mediaProperties.compiler}", "AR=${mediaProperties.ar}", "LINKER=${mediaProperties.linker}")
+                             "ARCH=${TARGET_ARCH_NAME}",
+                             "CC=${mediaProperties.compiler}", "AR=${mediaProperties.ar}", "LINKER=${mediaProperties.linker}",
+                             "LINKFLAGS=${mediaProperties.linkFlags}", "STATIC=${IS_STATIC_BUILD}")
 
                         if (t.name == "win") {
                             environment(WINDOWS_NATIVE_COMPILE_ENVIRONMENT)
@@ -3619,7 +3627,7 @@ project(":media") {
                                         args("CC=${mediaProperties.compiler}", "LINKER=${mediaProperties.linker}",
                                              "OUTPUT_DIR=${nativeOutputDir}", "BUILD_TYPE=${buildType}",
                                              "BASE_NAME=avplugin", "VERSION=${version}", "LIBAV_DIR=${libavDir}",
-                                             "SUFFIX=", "ARCH=${ARCH_NAME}",
+                                             "SUFFIX=", "ARCH=${TARGET_ARCH_NAME}",
                                              "STATIC=${IS_STATIC_BUILD}")
                                     }
                                 }
@@ -3635,7 +3643,7 @@ project(":media") {
                                              "OUTPUT_DIR=${nativeOutputDir}", "BUILD_TYPE=${buildType}",
                                              "BASE_NAME=avplugin", "VERSION=${version}", "LIBAV_DIR=${libavDir}",
                                              "SUFFIX=-ffmpeg",
-                                             "ARCH=${ARCH_NAME}")
+                                             "ARCH=${TARGET_ARCH_NAME}")
                                     }
                                 }
                             }
@@ -3650,7 +3658,7 @@ project(":media") {
                                              "OUTPUT_DIR=${nativeOutputDir}", "BUILD_TYPE=${buildType}",
                                              "BASE_NAME=avplugin", "VERSION=${version}", "LIBAV_DIR=${libavDir}",
                                              "SUFFIX=-ffmpeg",
-                                             "ARCH=${ARCH_NAME}")
+                                             "ARCH=${TARGET_ARCH_NAME}")
                                     }
                                 }
                             }
@@ -3660,7 +3668,7 @@ project(":media") {
                                 commandLine ("make", "${makeJobsFlag}", "-C", "${nativeSrcDir}/gstreamer/projects/linux/avplugin")
                                 args("CC=${mediaProperties.compiler}", "LINKER=${mediaProperties.linker}",
                                      "OUTPUT_DIR=${nativeOutputDir}", "BUILD_TYPE=${buildType}",
-                                     "BASE_NAME=avplugin", "ARCH=${ARCH_NAME}")
+                                     "BASE_NAME=avplugin", "ARCH=${TARGET_ARCH_NAME}", "STATIC=${IS_STATIC_BUILD}")
                             }
                         }
                     }
@@ -3806,7 +3814,12 @@ project(":web") {
         }
     }
 
-    project.ext.moduleSourcePath = defaultModuleSourcePath
+    if (!project.hasProperty('moduleSourcePath')) {
+        project.ext.moduleSourcePath = defaultModuleSourcePath
+    }
+    if (project.hasProperty('bundledWebkit')) {
+        addNative(project, "webview")
+    }
     project.ext.moduleSourcePathShim = defaultModuleSourcePathShim
 
     commonModuleSetup(project, [ 'base', 'graphics', 'controls', 'media', 'jsobject', 'web' ])
@@ -3838,7 +3851,7 @@ project(":web") {
     // add in the wrappers to the compile
     sourceSets.main.java.srcDirs += "${gensrcDir}"
 
-    if (IS_COMPILE_WEBKIT) {
+    if (IS_COMPILE_WEBKIT || project.hasProperty('bundledWebkit')) {
         compileJava {
             // generate the native headers during compile
             // only needed if we are doing the native compile
@@ -3854,7 +3867,9 @@ project(":web") {
         into "${gensrcDir}"
     }
 
-    compileJava.dependsOn(copyWrappers);
+    if (!project.hasProperty('bundledWebkit')) {
+        compileJava.dependsOn(copyWrappers);
+    }
 
     test {
         doFirst {
@@ -5631,6 +5646,10 @@ compileTargets { t ->
                     from ("$winsdklib");
                 }
             }
+            if (t.name == "android") {
+                def lib = 'fontNativeFreetype'
+                from ("${graphicsProject.buildDir}/libs/$lib/${t.name}/${library(targetProperties[lib].lib)}")
+            }
 
             if (doStrip) {
                 doLast {
@@ -5688,8 +5707,8 @@ compileTargets { t ->
                     // OSX media natives
                     [ "jfxmedia_qtkit", "jfxmedia_avf", "glib-lite" ].each { name ->
                         from ("${mediaProject.buildDir}/native/${t.name}/${mediaBuildType}/${library(name)}") }
-                } else if (t.name == "linux") {
-                    from("${mediaProject.buildDir}/native/${t.name}/${mediaBuildType}") { include "libavplugin*.so" }
+                } else if (t.name == "linux" || t.name == "arm32") {
+                    from("${mediaProject.buildDir}/native/${t.name}/${mediaBuildType}") { include "libavplugin*.${IS_STATIC_BUILD ? 'a' : 'so'}" }
                 } else from ("${mediaProject.buildDir}/native/${t.name}/${mediaBuildType}/${library("glib-lite")}")
             } else {
                 if (t.name != "android"  && t.name != "dalvik" ) {
@@ -5702,7 +5721,7 @@ compileTargets { t ->
                     [ "jfxmedia_qtkit", "jfxmedia_avf", "glib-lite" ].each { name ->
                         from ("$MEDIA_STUB/${library(name)}") }
                 } else if (t.name == "linux") {
-                    from(MEDIA_STUB) { include "libavplugin*.so" }
+                    from(MEDIA_STUB) { include "libavplugin*.${IS_STATIC_BUILD ? 'a' : 'so'}" }
                 }
                 else if (t.name != "android"  && t.name != "dalvik" ) {
                     from ("$MEDIA_STUB/${library("glib-lite")}")
@@ -5760,6 +5779,11 @@ compileTargets { t ->
                 if (t.name != "android" && t.name != "ios" && t.name != "dalvik") {
                     from ("$WEB_STUB/${library('jfxwebkit')}")
                 }
+            }
+
+            if (t.name == "ios" || t.name == "android") {
+                def lib = 'webview'
+                from ("${webProject.buildDir}/libs/$lib/${t.name}/${library(targetProperties[lib].lib)}")
             }
 
             if (doStrip && IS_COMPILE_WEBKIT) {
