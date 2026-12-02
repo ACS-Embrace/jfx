@@ -1613,6 +1613,7 @@ void addNative(Project project, String name) {
         }
 
         def variants = properties.containsKey("variants") ? properties.variants : [""];
+        def variantLinkTasks = [] // EXPERIMENT: lipo must depend on every link task (Gradle validation)
         variants.each { variant ->
             def variantProperties = variant == "" ? properties : properties.get(variant)
             def capitalVariant = variant.capitalize()
@@ -1636,6 +1637,7 @@ void addNative(Project project, String name) {
                 cleanTask.delete "$libRootDir/${t.name}"
             }
             nativeTask.dependsOn(linkTask)
+            variantLinkTasks << linkTask
             if (IS_WINDOWS && t.name == "win" && !IS_STATIC_BUILD) {
                 def rcTask = project.task("rc$capitalName$capitalVariant", type: CompileResourceTask, group: "Build") {
                     description = "Compiles native sources for $name"
@@ -1658,6 +1660,7 @@ void addNative(Project project, String name) {
                 libDir = file("$libRootDir/${t.name}")
                 lib = file("$libRootDir/${t.name}/${library(properties.lib)}")
             }
+            lipoTask.dependsOn(variantLinkTasks)
             nativeTask.dependsOn(lipoTask)
         }
     }

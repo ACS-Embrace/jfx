@@ -59,7 +59,7 @@ class LinkTask extends DefaultTask {
                     args("-o", "$lib");
                 }
             }
-            if (project.IS_DEBUG_NATIVE && !project.IS_WINDOWS) args("-g");
+            if (project.IS_DEBUG_NATIVE && !project.IS_WINDOWS && linker != "libtool") args("-g"); // EXPERIMENT: Xcode 27 libtool rejects -g with -static
             if (linkParams != null) args(linkParams);
             if (project.IS_WINDOWS){
                 final String libPath = lib.toString();

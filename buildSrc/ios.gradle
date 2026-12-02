@@ -105,7 +105,7 @@ def linkFlags = [
 
 def ccFlags = [
     "-miphoneos-version-min=6.0", "-fmessage-length=0", "-std=c99", "-fno-common",
-    "-Wall", "-fno-strict-aliasing", "-fwrapv", "-fpascal-strings", "-fobjc-abi-version=2", "-fobjc-legacy-dispatch",
+    "-Wall", "-Wno-error=int-conversion", /* EXPERIMENT: newer clang errors on jlong to pointer in the 32-bit slice */ "-fno-strict-aliasing", "-fwrapv", "-fpascal-strings", "-fobjc-abi-version=2", "-fobjc-legacy-dispatch",
     "-I$JDK_HOME/include", "-I$JDK_HOME/include/darwin", "-c",
     IS_DEBUG_NATIVE ? ["-O0", "-DDEBUG", "-g"] : ["-O3", "-DNDEBUG"]].flatten()
 
